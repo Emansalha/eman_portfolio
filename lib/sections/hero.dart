@@ -60,12 +60,6 @@ class Header extends StatelessWidget {
                   ),
                   child: Text(context.tx(l.value)),
                 ),
-            const SizedBox(width: 12),
-            IconSquare(
-              onTap: () => Lang.of(context).toggle(),
-              tooltip: context.isAr ? 'English' : 'العربية',
-              child: Text(context.tx(S.langButton), style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.white)),
-            ),
             if (!wide) ...[
               const SizedBox(width: 8),
               IconSquare(onTap: onMenu, tooltip: 'Menu', child: const Icon(Icons.menu, color: Colors.white, size: 20)),

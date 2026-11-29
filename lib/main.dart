@@ -10,7 +10,6 @@ import 'widgets/common.dart';
 void main() {
   final lang = LangController();
   runApp(PortfolioApp(lang: lang));
-  lang.load();
 }
 
 class PortfolioApp extends StatelessWidget {

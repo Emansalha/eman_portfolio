@@ -1,28 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'content.dart';
 
-/// Holds the current language and remembers it between visits.
+/// The site is English-only. The Arabic texts in content.dart are kept
+/// but never shown; set [isAr] to true here to bring Arabic back.
 class LangController extends ChangeNotifier {
-  bool isAr = false;
-
-  Future<void> load() async {
-    try {
-      final p = await SharedPreferences.getInstance();
-      isAr = p.getString('lang') == 'ar';
-      notifyListeners();
-    } catch (_) {}
-  }
-
-  Future<void> toggle() async {
-    isAr = !isAr;
-    notifyListeners();
-    try {
-      final p = await SharedPreferences.getInstance();
-      await p.setString('lang', isAr ? 'ar' : 'en');
-    } catch (_) {}
-  }
+  final bool isAr = false;
 }
 
 class Lang extends InheritedNotifier<LangController> {
