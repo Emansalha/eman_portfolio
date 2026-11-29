@@ -7,25 +7,155 @@ import '../content.dart';
 import '../theme.dart';
 import 'common.dart';
 
-/// Black phone body around [child].
+/// Black phone body (with a notch) around [child].
 class PhoneFrame extends StatelessWidget {
-  const PhoneFrame({super.key, required this.child, this.radius = 28});
+  const PhoneFrame({super.key, required this.child, this.radius = 28, this.notch = true});
   final Widget child;
   final double radius;
+  final bool notch;
 
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
       aspectRatio: 9 / 19,
       child: Container(
-        padding: const EdgeInsets.all(7),
+        padding: EdgeInsets.all(radius * .26),
         decoration: BoxDecoration(
           color: C.phone,
           borderRadius: BorderRadius.circular(radius),
-          border: Border.all(color: C.phoneEdge),
+          border: Border.all(color: C.phoneEdge, width: 1.5),
           boxShadow: [BoxShadow(color: C.a(Colors.black, .55), blurRadius: 30, offset: const Offset(0, 16))],
         ),
-        child: ClipRRect(borderRadius: BorderRadius.circular(radius - 6), child: child),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(radius * .76),
+          child: Stack(fit: StackFit.expand, children: [
+            child,
+            if (notch)
+              Align(
+                alignment: Alignment.topCenter,
+                child: FractionallySizedBox(
+                  widthFactor: .32,
+                  child: Container(
+                    margin: EdgeInsets.only(top: radius * .22),
+                    height: radius * .55,
+                    decoration: BoxDecoration(color: C.phone, borderRadius: BorderRadius.circular(radius)),
+                  ),
+                ),
+              ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// A video playing silently on loop inside a phone frame. Tap opens the full player.
+class PhoneVideo extends StatefulWidget {
+  const PhoneVideo({super.key, required this.asset, required this.title, this.poster = '', this.link = ''});
+  final String asset;
+  final String poster;
+  final String title;
+  final String link;
+
+  @override
+  State<PhoneVideo> createState() => _PhoneVideoState();
+}
+
+class _PhoneVideoState extends State<PhoneVideo> {
+  VideoPlayerController? _c;
+  bool _ok = false;
+  bool _h = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _init();
+  }
+
+  Future<void> _init() async {
+    if (widget.asset.isEmpty) return;
+    final c = VideoPlayerController.asset(widget.asset, videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true));
+    _c = c;
+    try {
+      await c.initialize();
+      if (c.value.hasError) return;
+      await c.setVolume(0);
+      await c.setLooping(true);
+      await c.play();
+      if (mounted) setState(() => _ok = true);
+    } catch (_) {}
+  }
+
+  @override
+  void dispose() {
+    _c?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _open() async {
+    final c = _c;
+    if (_ok) await c?.pause();
+    if (!mounted) return;
+    if (widget.asset.isEmpty && widget.link.isNotEmpty) {
+      await openUrl(widget.link);
+    } else {
+      await showVideo(context, asset: widget.asset, title: widget.title, link: widget.link);
+    }
+    if (_ok && mounted) await c?.play();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = _c;
+    final screen = _ok && c != null
+        ? Container(
+            color: Colors.black,
+            child: FittedBox(
+              fit: BoxFit.cover,
+              clipBehavior: Clip.hardEdge,
+              child: SizedBox(width: c.value.size.width, height: c.value.size.height, child: VideoPlayer(c)),
+            ),
+          )
+        : AssetOr(
+            widget.poster,
+            fallback: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF1F1B17), Color(0xFF0D0C0B)]),
+              ),
+              child: CustomPaint(painter: StripePainter()),
+            ),
+          );
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _h = true),
+      onExit: (_) => setState(() => _h = false),
+      child: GestureDetector(
+        onTap: _open,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 260),
+          curve: Curves.easeOut,
+          transform: Matrix4.translationValues(0, _h ? -8 : 0, 0),
+          child: PhoneFrame(
+            radius: 34,
+            child: Stack(fit: StackFit.expand, children: [
+              screen,
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: const [.55, 1],
+                    colors: [Colors.transparent, C.a(Colors.black, _ok ? .55 : .2)],
+                  ),
+                ),
+              ),
+              Align(
+                alignment: _ok ? const Alignment(0, .86) : Alignment.center,
+                child: PulsePlay(size: _ok ? 52 : 66),
+              ),
+            ]),
+          ),
+        ),
       ),
     );
   }
@@ -152,28 +282,34 @@ class _VideoDialogState extends State<_VideoDialog> {
     super.dispose();
   }
 
-  List<Widget> _player(VideoPlayerController c) => [
-        Flexible(
-          child: AspectRatio(
-            aspectRatio: c.value.aspectRatio,
+  List<Widget> _player(VideoPlayerController c) {
+    final h = MediaQuery.sizeOf(context).height * .72;
+    final phoneW = h * 9 / 19;
+    void toggle() => c.value.isPlaying ? c.pause() : c.play();
+    return [
+      SizedBox(
+        height: h,
+        child: PhoneFrame(
+          radius: 44,
+          child: GestureDetector(
+            onTap: toggle,
             child: Container(
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: C.phoneEdge, width: 2)),
-              clipBehavior: Clip.antiAlias,
-              child: GestureDetector(
-                onTap: () => c.value.isPlaying ? c.pause() : c.play(),
-                child: VideoPlayer(c),
+              color: Colors.black,
+              child: FittedBox(
+                fit: BoxFit.contain,
+                child: SizedBox(width: c.value.size.width, height: c.value.size.height, child: VideoPlayer(c)),
               ),
             ),
           ),
         ),
-        const SizedBox(height: 12),
-        ValueListenableBuilder<VideoPlayerValue>(
+      ),
+      const SizedBox(height: 14),
+      SizedBox(
+        width: phoneW + 120,
+        child: ValueListenableBuilder<VideoPlayerValue>(
           valueListenable: c,
           builder: (_, v, __) => Row(children: [
-            IconSquare(
-              onTap: () => v.isPlaying ? c.pause() : c.play(),
-              child: Icon(v.isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white),
-            ),
+            IconSquare(onTap: toggle, child: Icon(v.isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white)),
             const SizedBox(width: 12),
             Expanded(
               child: Directionality(
@@ -193,7 +329,9 @@ class _VideoDialogState extends State<_VideoDialog> {
             ),
           ]),
         ),
-      ];
+      ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -204,10 +342,10 @@ class _VideoDialogState extends State<_VideoDialog> {
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.all(16),
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: 980, maxHeight: size.height * .92),
+        constraints: BoxConstraints(maxWidth: 560, maxHeight: size.height * .96),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Row(children: [
-            Expanded(child: Text(widget.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white))),
+            Expanded(child: Text(widget.title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white))),
             IconSquare(onTap: () => Navigator.of(context).pop(), tooltip: 'Close', child: const Icon(Icons.close, color: Colors.white, size: 20)),
           ]),
           const SizedBox(height: 14),

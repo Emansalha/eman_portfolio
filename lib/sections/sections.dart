@@ -424,104 +424,55 @@ class DemosSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cols = Bp.narrow(context) ? (Bp.phone(context) ? 1 : 2) : 3;
     return Band(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SectionHead(kicker: context.tx(S.demosK), title: context.tx(S.demosT), lead: context.tx(S.demosP)),
-        Grid(cols: cols, children: [
-          for (var i = 0; i < demoVideos.length; i++) Reveal(delay: Duration(milliseconds: 80 * i), child: _VideoCard(v: demoVideos[i])),
-        ]),
+        LayoutBuilder(builder: (context, box) {
+          final cols = box.maxWidth < 560 ? 1 : (box.maxWidth < 900 ? 2 : 3);
+          const gap = 40.0;
+          final itemW = ((box.maxWidth - gap * (cols - 1)) / cols).clamp(0.0, 290.0).toDouble();
+          return SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: gap,
+              runSpacing: 56,
+              children: [
+                for (var i = 0; i < demoVideos.length; i++)
+                  SizedBox(width: itemW, child: Reveal(delay: Duration(milliseconds: 90 * i), child: _VideoPhone(v: demoVideos[i]))),
+              ],
+            ),
+          );
+        }),
       ]),
     );
   }
 }
 
-class _VideoCard extends StatelessWidget {
-  const _VideoCard({required this.v});
+class _VideoPhone extends StatelessWidget {
+  const _VideoPhone({required this.v});
   final DemoVideo v;
 
   @override
   Widget build(BuildContext context) {
-    void play() {
-      if (v.video.isNotEmpty) {
-        showVideo(context, asset: v.video, title: context.tx(v.title), link: v.link);
-      } else {
-        openUrl(v.link);
-      }
-    }
-
-    return HoverCard(
-      padding: EdgeInsets.zero,
-      onTap: play,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        AspectRatio(
-          aspectRatio: 16 / 10,
-          child: Stack(fit: StackFit.expand, children: [
-            AssetOr(
-              v.poster,
-              fallback: Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF1F1B17), C.bg2]),
-                ),
-                child: Stack(children: [
-                  Positioned.fill(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(gradient: RadialGradient(colors: [C.a(C.beige, .2), Colors.transparent])),
-                    ),
-                  ),
-                  const Align(
-                    alignment: Alignment(0, .6),
-                    child: FractionallySizedBox(heightFactor: .86, child: AspectRatio(aspectRatio: 9 / 16, child: _GhostPhone())),
-                  ),
-                ]),
-              ),
+    return Column(children: [
+      Stack(alignment: Alignment.center, children: [
+        // soft beige glow behind each phone
+        Positioned.fill(
+          child: Transform.scale(
+            scale: 1.25,
+            child: DecoratedBox(
+              decoration: BoxDecoration(gradient: RadialGradient(colors: [C.a(C.beige, .16), Colors.transparent], radius: .6)),
             ),
-            const Center(child: PulsePlay()),
-          ]),
+          ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(context.tx(v.title), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
-            const SizedBox(height: 4),
-            Text(context.tx(v.description), style: const TextStyle(color: C.muted, fontSize: 14.5)),
-            const SizedBox(height: 10),
-            Row(children: [
-              Text(context.tx(S.watch), style: const TextStyle(color: C.beigeLight, fontWeight: FontWeight.w700)),
-              const SizedBox(width: 8),
-              const Icon(Icons.play_circle_outline, color: C.beigeLight, size: 18),
-            ]),
-          ]),
-        ),
+        PhoneVideo(asset: v.video, poster: v.poster, link: v.link, title: context.tx(v.title)),
       ]),
-    );
-  }
-}
-
-class _GhostPhone extends StatelessWidget {
-  const _GhostPhone();
-
-  @override
-  Widget build(BuildContext context) {
-    Widget bar(double f, Color c, double h) =>
-        FractionallySizedBox(widthFactor: f, alignment: AlignmentDirectional.centerStart, child: Container(height: h, decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(6))));
-    return Container(
-      padding: const EdgeInsets.fromLTRB(10, 14, 10, 0),
-      decoration: BoxDecoration(
-        color: C.phone,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
-        border: Border.all(color: C.phoneEdge),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        bar(.7, C.phoneEdge, 8),
-        const SizedBox(height: 8),
-        bar(.45, C.beige, 8),
-        const SizedBox(height: 10),
-        bar(1, const Color(0xFF24211D), 34),
-        const SizedBox(height: 8),
-        bar(1, const Color(0xFF24211D), 22),
-      ]),
-    );
+      const SizedBox(height: 22),
+      Text(context.tx(v.title), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
+      const SizedBox(height: 4),
+      Text(context.tx(v.description), textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontSize: 14.5)),
+    ]);
   }
 }
 
