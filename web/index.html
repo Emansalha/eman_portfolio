@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    If you deploy to a sub-folder (for example GitHub Pages at
+    https://emansalha.github.io/eman_portfolio/), build with:
+      flutter build web --base-href /eman_portfolio/
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eman Salha – Computer Engineer & Flutter Developer</title>
+  <meta name="description" content="Eman Salha – Computer Engineer and Flutter mobile app developer from Gaza, Palestine. SATR case study, app demos, projects, skills and contact.">
+  <meta name="theme-color" content="#0A0A0A">
+
+  <meta property="og:title" content="Eman Salha – Flutter Developer">
+  <meta property="og:description" content="Computer Engineer & Flutter Mobile App Developer from Gaza, Palestine.">
+  <meta property="og:type" content="website">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Eman Salha">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; background: #0A0A0A; height: 100%; }
+    #loader { position: fixed; inset: 0; display: grid; place-items: center; background: #0A0A0A; transition: opacity .4s; }
+    #loader span { width: 54px; height: 54px; border-radius: 50%; border: 2px solid #2A2621; border-top-color: #C9A57E; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="loader"><span></span></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var l = document.getElementById('loader');
+      if (l) { l.style.opacity = '0'; setTimeout(function () { l.remove(); }, 400); }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
