@@ -81,12 +81,12 @@ const List<DemoVideo> demoVideos = [
 ];
 
 // ---------------------------------------------------------------- SATR gallery
-/// Categories: auth, onboard, home, shop, orders, tracking, driver, extra
+/// Categories: splash, home, shop, print, assistant, checkout, driver
 class Shot {
   final String category;
   final Tx caption;
 
-  /// Screenshot in assets/satr/, e.g. 'assets/satr/login.png'.
+  /// Screenshot in assets/satr/, e.g. 'assets/satr/login.jpg'.
   final String image;
 
   /// Optional short video in assets/videos/ for this screen.
@@ -96,25 +96,28 @@ class Shot {
 }
 
 const List<Shot> satrShots = [
-  Shot('auth', Tx('Sign in', 'تسجيل الدخول'), image: ''),
-  Shot('onboard', Tx('Welcome screens', 'شاشات الترحيب'), image: ''),
-  Shot('home', Tx('Home', 'الرئيسية'), image: ''),
-  Shot('shop', Tx('Products', 'المنتجات'), image: ''),
-  Shot('orders', Tx('My Orders', 'طلباتي'), image: ''),
-  Shot('tracking', Tx('Live tracking', 'التتبع المباشر'), image: ''),
-  Shot('driver', Tx('Driver app', 'تطبيق السائق'), image: ''),
-  Shot('extra', Tx('AI shopping assistant', 'مساعد التسوق الذكي'), image: ''),
+  Shot('splash', Tx('Splash screen', 'شاشة البداية'), image: 'assets/satr/splash.jpg'),
+  Shot('home', Tx('Customer home', 'الرئيسية للعميل'), image: 'assets/satr/home.jpg'),
+  Shot('shop', Tx('Products & cart', 'المنتجات والسلة'), image: 'assets/satr/products.jpg'),
+  Shot('print', Tx('Printing services', 'خدمات الطباعة'), image: 'assets/satr/print_services.jpg'),
+  Shot('print', Tx('Printing tab', 'قسم الطباعة'), image: 'assets/satr/print_tab.jpg'),
+  Shot('print', Tx('Upload files to print', 'رفع ملفات الطباعة'), image: 'assets/satr/print_upload.jpg'),
+  Shot('assistant', Tx('AI shopping assistant', 'مساعد التسوق الذكي'), image: 'assets/satr/ai_assistant.jpg'),
+  Shot('checkout', Tx('Payment review', 'مراجعة الدفع'), image: 'assets/satr/payment_review.jpg'),
+  Shot('driver', Tx('Driver dashboard', 'لوحة السائق'), image: 'assets/satr/driver_home.jpg'),
+  Shot('driver', Tx('Available orders', 'الطلبات المتاحة'), image: 'assets/satr/driver_available_orders.jpg'),
+  Shot('driver', Tx('Delivery route on map', 'مسار التوصيل على الخريطة'), image: 'assets/satr/driver_route_map.jpg'),
+  Shot('driver', Tx('Delivery confirmation code', 'كود تأكيد التسليم'), image: 'assets/satr/driver_confirm_code.jpg'),
 ];
 
 const Map<String, Tx> shotCategories = {
-  'auth': Tx('Authentication', 'تسجيل الدخول'),
-  'onboard': Tx('Onboarding', 'الترحيب'),
-  'home': Tx('Home screen', 'الشاشة الرئيسية'),
+  'splash': Tx('Splash', 'البداية'),
+  'home': Tx('Home', 'الرئيسية'),
   'shop': Tx('Shopping', 'التسوق'),
-  'orders': Tx('My Orders', 'طلباتي'),
-  'tracking': Tx('Order tracking', 'تتبع الطلب'),
+  'print': Tx('Printing', 'الطباعة'),
+  'assistant': Tx('AI assistant', 'المساعد الذكي'),
+  'checkout': Tx('Checkout', 'الدفع'),
   'driver': Tx('Driver app', 'تطبيق السائق'),
-  'extra': Tx('Additional features', 'ميزات إضافية'),
 };
 
 // ---------------------------------------------------------------- projects
