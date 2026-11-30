@@ -481,31 +481,109 @@ class _Flow extends StatelessWidget {
 
 // ====================================================================== demos
 
-class DemosSection extends StatelessWidget {
+class DemosSection extends StatefulWidget {
   const DemosSection({super.key});
+
+  @override
+  State<DemosSection> createState() => _DemosSectionState();
+}
+
+class _DemosSectionState extends State<DemosSection> {
+  List<DemoVideo> _videos = const [];
+  bool _loaded = false;
+
+  static final _videoExt = RegExp(r'\.(mp4|webm|mov|m4v)$', caseSensitive: false);
+  static final _imageExt = ['.jpg', '.jpeg', '.png', '.webp'];
+
+  @override
+  void initState() {
+    super.initState();
+    _scan();
+  }
+
+  /// Lists every video bundled in assets/videos/ and merges it with the
+  /// optional titles/descriptions written in content.dart.
+  Future<void> _scan() async {
+    var list = <DemoVideo>[for (final d in demoVideos) if (d.link.isNotEmpty) d];
+    try {
+      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      final all = manifest.listAssets();
+      final files = all.where((a) => a.startsWith('assets/videos/') && _videoExt.hasMatch(a)).toList()..sort();
+      final configured = {for (final d in demoVideos) d.video: d};
+      list = [
+        for (final f in files)
+          configured[f] ??
+              DemoVideo(title: Tx(_titleFrom(f), ''), description: const Tx('', ''), video: f, poster: _posterFor(f, all)),
+        for (final d in demoVideos)
+          if (d.video.isEmpty && d.link.isNotEmpty) d,
+      ];
+    } catch (_) {}
+    if (mounted) setState(() {
+      _videos = list;
+      _loaded = true;
+    });
+  }
+
+  static String _base(String path) {
+    final name = path.split('/').last;
+    final dot = name.lastIndexOf('.');
+    return dot > 0 ? name.substring(0, dot) : name;
+  }
+
+  static String _titleFrom(String path) => _base(path)
+      .split(RegExp(r'[_\-\s]+'))
+      .where((w) => w.isNotEmpty)
+      .map((w) => w[0].toUpperCase() + w.substring(1))
+      .join(' ');
+
+  static String _posterFor(String video, List<String> all) {
+    final stem = video.substring(0, video.lastIndexOf('.'));
+    for (final ext in _imageExt) {
+      for (final candidate in [stem + ext, stem + ext.toUpperCase()]) {
+        if (all.contains(candidate)) return candidate;
+      }
+    }
+    return '';
+  }
 
   @override
   Widget build(BuildContext context) {
     return Band(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SectionHead(kicker: context.tx(S.demosK), title: context.tx(S.demosT), lead: context.tx(S.demosP)),
-        LayoutBuilder(builder: (context, box) {
-          final cols = box.maxWidth < 560 ? 1 : (box.maxWidth < 900 ? 2 : 3);
-          const gap = 40.0;
-          final itemW = ((box.maxWidth - gap * (cols - 1)) / cols).clamp(0.0, 290.0).toDouble();
-          return SizedBox(
-            width: double.infinity,
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: gap,
-              runSpacing: 56,
-              children: [
-                for (var i = 0; i < demoVideos.length; i++)
-                  SizedBox(width: itemW, child: Reveal(delay: Duration(milliseconds: 90 * i), child: _VideoPhone(v: demoVideos[i]))),
-              ],
-            ),
-          );
-        }),
+        if (_loaded && _videos.isEmpty)
+          HoverCard(
+            child: Row(children: [
+              const Icon(Icons.videocam_outlined, color: C.beige),
+              const SizedBox(width: 14),
+              Expanded(child: Text(context.tx(S.demosEmpty), style: const TextStyle(color: C.muted, fontSize: 16))),
+            ]),
+          )
+        else
+          LayoutBuilder(builder: (context, box) {
+            final cols = box.maxWidth < 560 ? 1 : (box.maxWidth < 900 ? 2 : 3);
+            const gap = 40.0;
+            final itemW = ((box.maxWidth - gap * (cols - 1)) / cols).clamp(0.0, 290.0).toDouble();
+            return SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: gap,
+                runSpacing: 56,
+                children: [
+                  for (var i = 0; i < _videos.length; i++)
+                    SizedBox(
+                      width: itemW,
+                      child: Reveal(
+                        key: ValueKey(_videos[i].video + _videos[i].link),
+                        delay: Duration(milliseconds: 90 * (i % 3)),
+                        child: _VideoPhone(v: _videos[i]),
+                      ),
+                    ),
+                ],
+              ),
+            );
+          }),
       ]),
     );
   }
@@ -532,8 +610,10 @@ class _VideoPhone extends StatelessWidget {
       ]),
       const SizedBox(height: 22),
       Text(context.tx(v.title), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
-      const SizedBox(height: 4),
-      Text(context.tx(v.description), textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontSize: 14.5)),
+      if (context.tx(v.description).isNotEmpty) ...[
+        const SizedBox(height: 4),
+        Text(context.tx(v.description), textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontSize: 14.5)),
+      ],
     ]);
   }
 }

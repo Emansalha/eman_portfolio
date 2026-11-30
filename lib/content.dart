@@ -60,29 +60,18 @@ class DemoVideo {
   });
 }
 
-const List<DemoVideo> demoVideos = [
-  DemoVideo(
-    title: Tx('App demo 1', 'عرض التطبيق 1'),
-    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
-    video: 'assets/videos/demo1.mp4',
-    poster: 'assets/satr/home.jpg',
-    link: 'https://drive.google.com/file/d/1unrTisqzIf59UcNCKq56lCAWI_8CNljT/view',
-  ),
-  DemoVideo(
-    title: Tx('App demo 2', 'عرض التطبيق 2'),
-    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
-    video: 'assets/videos/demo2.mp4',
-    poster: 'assets/satr/products.jpg',
-    link: 'https://drive.google.com/file/d/1hF_X3qkZwGwO6bdMgHR95fihzwggocbp/view',
-  ),
-  DemoVideo(
-    title: Tx('App demo 3', 'عرض التطبيق 3'),
-    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
-    video: 'assets/videos/demo3.mp4',
-    poster: 'assets/satr/driver_route_map.jpg',
-    link: 'https://drive.google.com/file/d/14uv71uET1N6ZTvrcNhCyrw8plXDVqIA1/view',
-  ),
-];
+/// Demo videos are found AUTOMATICALLY: drop any .mp4 into assets/videos/
+/// and it appears in the "See it in action" section, inside a phone.
+///   • Title  = the file name, e.g. satr_my_orders.mp4 → "Satr My Orders"
+///   • Cover  = an image with the same name next to it (satr_my_orders.jpg), optional
+///
+/// Want a nicer title or a description? Add an entry here with the same file:
+///   DemoVideo(
+///     title: Tx('SATR – My Orders', ''),
+///     description: Tx('Placing and tracking an order.', ''),
+///     video: 'assets/videos/satr_my_orders.mp4',
+///   ),
+const List<DemoVideo> demoVideos = [];
 
 // ---------------------------------------------------------------- SATR gallery
 /// Categories: splash, home, shop, print, assistant, checkout, driver
@@ -428,8 +417,9 @@ class S {
 
   static const demosK = Tx('Demos', 'عروض');
   static const demosT = Tx('See it in action', 'شاهد التطبيقات وهي تعمل');
-  static const demosP = Tx('Screen recordings of my apps running. Press play to watch.', 'تسجيلات شاشة لتطبيقاتي أثناء التشغيل. اضغط تشغيل للمشاهدة.');
+  static const demosP = Tx('Screen recordings of my apps running. Tap a phone to watch.', 'تسجيلات شاشة لتطبيقاتي أثناء التشغيل. اضغط تشغيل للمشاهدة.');
   static const watch = Tx('Watch demo', 'شاهد العرض');
+  static const demosEmpty = Tx('Demo videos are on the way.', 'الفيديوهات قريباً.');
   static const videoMissing = Tx('This video is not available yet.', 'هذا الفيديو غير متاح بعد.');
   static const openLink = Tx('Open video link', 'فتح رابط الفيديو');
 
