@@ -243,8 +243,8 @@ class _Mono extends StatelessWidget {
       Text(t, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 17, height: 1));
 }
 
-/// Portrait in an arch, with a rotating beige orbit, drifting outline,
-/// soft glow, floating beige particles and a glass name card.
+/// Arch portrait with a floating phone that shows the real SATR screens,
+/// rotating beige orbits, soft glow, particles and a glass name card.
 class _Stage extends StatelessWidget {
   const _Stage({required this.loop, required this.compact});
   final Animation<double> loop;
@@ -252,11 +252,15 @@ class _Stage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screens = showcaseImages();
     return LayoutBuilder(builder: (context, box) {
       final w = box.maxWidth;
       final h = box.maxHeight;
-      final pw = math.min(w * (compact ? .74 : .72), 420.0);
-      final side = (w - pw) / 2;
+      final pw = math.min(w * .64, 400.0); // portrait width
+      final phoneW = math.min(w * .34, 200.0); // phone width
+      final endGap = w * .02;
+      final portraitStart = w - endGap - pw; // distance from the start edge
+      final ring = pw * 1.2;
       const arch = BorderRadius.only(
         topLeft: Radius.circular(220),
         topRight: Radius.circular(220),
@@ -265,16 +269,17 @@ class _Stage extends StatelessWidget {
       );
       return AnimatedBuilder(
         animation: loop,
-        builder: (context, _) {
+        child: ScreensPhone(images: screens, radius: 30),
+        builder: (context, phone) {
           final v = loop.value;
           final drift = math.sin(v * math.pi * 2 * 1.5);
           final bob = math.sin(v * math.pi * 2 * 2);
-          final ring = pw * 1.18;
+          final ringStart = portraitStart + (pw - ring) / 2;
           return Stack(clipBehavior: Clip.none, children: [
             // breathing glow
-            Positioned(
-              left: (w - ring) / 2,
-              top: h * .08,
+            PositionedDirectional(
+              start: ringStart,
+              top: h * .06,
               child: Transform.scale(
                 scale: 1 + .07 * drift,
                 child: Container(
@@ -288,33 +293,33 @@ class _Stage extends StatelessWidget {
               ),
             ),
             // two counter-rotating orbits
-            Positioned(
-              left: (w - ring) / 2,
-              top: h * .02,
+            PositionedDirectional(
+              start: ringStart,
+              top: 0,
               child: Transform.rotate(
                 angle: v * math.pi * 2,
                 child: CustomPaint(size: Size.square(ring), painter: _OrbitPainter(dots: 1)),
               ),
             ),
-            Positioned(
-              left: (w - ring * .86) / 2,
-              top: h * .02 + ring * .07,
+            PositionedDirectional(
+              start: ringStart + ring * .07,
+              top: ring * .07,
               child: Transform.rotate(
                 angle: -v * math.pi * 2 * 1.4,
                 child: CustomPaint(size: Size.square(ring * .86), painter: _OrbitPainter(dots: 2, dashed: true)),
               ),
             ),
             // drifting outline arch
-            Positioned(
-              left: side + 14 + 6 * drift,
+            PositionedDirectional(
+              start: portraitStart + 14 + 6 * drift,
               width: pw,
               top: 14 - 6 * drift,
               bottom: h * .02 - 10 - 6 * drift,
               child: Container(decoration: BoxDecoration(borderRadius: arch, border: Border.all(color: C.a(C.beige, .5), width: 1.5))),
             ),
             // portrait
-            Positioned(
-              left: side,
+            PositionedDirectional(
+              start: portraitStart,
               width: pw,
               top: h * .02,
               bottom: h * .02,
@@ -352,14 +357,14 @@ class _Stage extends StatelessWidget {
             ),
             // floating beige particles
             for (final p in const [
-              [.06, .30, 7.0, 0.0],
-              [.90, .22, 5.0, 1.3],
-              [.95, .62, 8.0, 2.1],
-              [.03, .70, 4.0, 3.0],
-              [.82, .88, 6.0, 4.2],
+              [.40, .10, 6.0, 0.0],
+              [.95, .24, 5.0, 1.3],
+              [.97, .66, 8.0, 2.1],
+              [.02, .20, 5.0, 3.0],
+              [.30, .92, 6.0, 4.2],
             ])
-              Positioned(
-                left: w * p[0] - p[2] / 2,
+              PositionedDirectional(
+                start: w * p[0] - p[2] / 2,
                 top: h * p[1] + 10 * math.sin(v * math.pi * 2 * 2 + p[3]),
                 child: Container(
                   width: p[2],
@@ -371,17 +376,68 @@ class _Stage extends StatelessWidget {
                   ),
                 ),
               ),
-            // glass name card
-            Positioned(
-              left: side + pw * .1,
-              right: side + pw * .1,
+            // glass name card (bottom of the portrait, clear of the phone)
+            PositionedDirectional(
+              start: portraitStart + pw * .22,
+              end: endGap + pw * .06,
               bottom: h * .06 + 4 * bob,
               child: const _NameCard(),
+            ),
+            // floating phone with the real app screens
+            PositionedDirectional(
+              start: 0,
+              bottom: h * .02 + 10 * bob,
+              width: phoneW,
+              child: Transform.rotate(
+                angle: (context.isAr ? 6 : -6) * math.pi / 180,
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  const _AppPill(),
+                  const SizedBox(height: 10),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30),
+                      boxShadow: [
+                        BoxShadow(color: C.a(Colors.black, .6), blurRadius: 50, offset: const Offset(0, 30)),
+                        BoxShadow(color: C.a(C.beige, .18), blurRadius: 40, spreadRadius: -6),
+                      ],
+                    ),
+                    child: phone,
+                  ),
+                ]),
+              ),
             ),
           ]);
         },
       );
     });
+  }
+}
+
+/// Small glass label above the hero phone.
+class _AppPill extends StatelessWidget {
+  const _AppPill();
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(99),
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          decoration: BoxDecoration(
+            color: C.a(const Color(0xFF14110E), .6),
+            borderRadius: BorderRadius.circular(99),
+            border: Border.all(color: C.a(C.beigeLight, .3)),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Container(width: 7, height: 7, decoration: const BoxDecoration(color: C.beige, shape: BoxShape.circle)),
+            const SizedBox(width: 8),
+            const Text('Live from SATR', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: C.beigeLight)),
+          ]),
+        ),
+      ),
+    );
   }
 }
 

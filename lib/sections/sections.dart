@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -212,6 +214,8 @@ class _SatrSectionState extends State<SatrSection> {
       border: true,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SectionHead(kicker: context.tx(S.satrK), title: context.tx(S.satrT)),
+        const _Showcase(),
+        SizedBox(height: phone ? 40 : 64),
         narrow
             ? Column(children: [overview, const SizedBox(height: 24), mine])
             : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -286,6 +290,64 @@ class _SatrSectionState extends State<SatrSection> {
         ]),
       ]),
     );
+  }
+}
+
+/// Three fanned phones showing the real SATR screens.
+class _Showcase extends StatelessWidget {
+  const _Showcase();
+
+  @override
+  Widget build(BuildContext context) {
+    final imgs = showcaseImages();
+    if (imgs.isEmpty) return const SizedBox();
+    // split the screenshots across the three phones
+    List<String> pick(int k) => [for (var i = k; i < imgs.length; i += 3) imgs[i]];
+    return LayoutBuilder(builder: (context, box) {
+      final w = box.maxWidth;
+      final center = math.min(w * .3, 250.0);
+      final side = center * .84;
+      final h = center * 19 / 9 + 40;
+      Widget glow = Positioned.fill(
+        child: DecoratedBox(
+          decoration: BoxDecoration(gradient: RadialGradient(colors: [C.a(C.beige, .18), Colors.transparent], radius: .55)),
+        ),
+      );
+      Widget sidePhone(int k, double deg, double dx) => Transform.translate(
+            offset: Offset(dx, 28),
+            child: Transform.rotate(
+              angle: deg * math.pi / 180,
+              child: SizedBox(
+                width: side,
+                child: Opacity(
+                  opacity: .9,
+                  child: ScreensPhone(images: pick(k), radius: 30, interval: Duration(milliseconds: 3600 + 400 * k)),
+                ),
+              ),
+            ),
+          );
+      return Reveal(
+        child: SizedBox(
+          height: h,
+          width: double.infinity,
+          child: Stack(alignment: Alignment.center, clipBehavior: Clip.none, children: [
+            glow,
+            sidePhone(1, -7, -center * .62),
+            sidePhone(2, 7, center * .62),
+            SizedBox(
+              width: center,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(34),
+                  boxShadow: [BoxShadow(color: C.a(C.beige, .22), blurRadius: 60, spreadRadius: -10)],
+                ),
+                child: ScreensPhone(images: pick(0), radius: 34),
+              ),
+            ),
+          ]),
+        ),
+      );
+    });
   }
 }
 
