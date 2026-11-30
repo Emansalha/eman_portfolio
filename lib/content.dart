@@ -157,6 +157,50 @@ class Project {
 
 const List<Project> projects = [
   Project(
+    name: 'Gaza Now',
+    glyph: 'GN',
+    description: Tx(
+      'Arabic news app that brings real, illustrated news on Gaza and Palestine from ten trusted outlets via RSS, plus a live Telegram-style reporters channel.',
+      'تطبيق أخبار عربي يجمع أخبار غزة وفلسطين الحقيقية بالصور من عشر مؤسسات إعلامية موثوقة عبر RSS، مع قناة مراسلين مباشرة.',
+    ),
+    role: Tx('Personal project', 'مشروع شخصي'),
+    tech: ['Flutter', 'Dart', 'RSS', 'REST API'],
+    repo: 'https://github.com/Emansalha/gaza_now',
+  ),
+  Project(
+    name: 'Qarmasha',
+    glyph: 'Q',
+    description: Tx(
+      'Restaurant app for dine-in table orders or delivery: full menu, cart, order tracking and an owner dashboard, connected to the Dori API.',
+      'تطبيق مطعم للطلب على الطاولة أو بالتوصيل: منيو كامل وسلة وتتبع الطلب ولوحة لصاحب المطعم، مربوط بـ Dori API.',
+    ),
+    role: Tx('Personal project', 'مشروع شخصي'),
+    tech: ['Flutter', 'Dart', 'REST API'],
+    repo: 'https://github.com/Emansalha/qarmasha',
+  ),
+  Project(
+    name: 'Souqna Sneakers',
+    glyph: 'S',
+    description: Tx(
+      'Modern sneaker store app connected to the Souqna platform API, with categories, promo banners and EU shoe sizes.',
+      'متجر أحذية رياضية عصري مربوط بـ API منصة سوقنا، مع تصنيفات وبنرات عروض ومقاسات أوروبية.',
+    ),
+    role: Tx('Personal project', 'مشروع شخصي'),
+    tech: ['Flutter', 'Dart', 'REST API'],
+    repo: 'https://github.com/Emansalha/soqna',
+  ),
+  Project(
+    name: 'FitFlow',
+    glyph: 'F',
+    description: Tx(
+      'Fitness and nutrition app with workouts, activity rings and charts drawn with CustomPainter, built without third-party packages.',
+      'تطبيق لياقة وتغذية فيه تمارين وحلقات نشاط ورسوم بيانية مرسومة بـ CustomPainter، بدون حزم خارجية.',
+    ),
+    role: Tx('Personal project', 'مشروع شخصي'),
+    tech: ['Flutter', 'Dart', 'CustomPainter'],
+    repo: 'https://github.com/Emansalha/fitflow3',
+  ),
+  Project(
     name: 'Translate',
     glyph: 'Aa',
     description: Tx(
@@ -202,12 +246,14 @@ class Repo {
 }
 
 const List<Repo> repos = [
-  Repo('Translate', 'Dart', Tx('Real-time camera text translation app.', 'تطبيق ترجمة فورية للنص عبر الكاميرا.')),
-  Repo('Quranapp', 'Dart', Tx('Quran reading app in Flutter.', 'تطبيق قراءة القرآن بـ Flutter.')),
-  Repo('note_app', 'Dart', Tx('Notes app in Flutter.', 'تطبيق ملاحظات بـ Flutter.')),
-  Repo('bmicalculator', 'Dart', Tx('BMI calculator in Flutter.', 'حاسبة مؤشر كتلة الجسم بـ Flutter.')),
-  Repo('gazaedu', 'C++', Tx('C++ programming project.', 'مشروع برمجي بلغة C++.')),
-  Repo('todoapp', 'C++', Tx('To-do list program in C++.', 'برنامج قائمة مهام بلغة C++.')),
+  Repo('gaza_now', 'Dart', Tx('Gaza & Palestine news app from trusted outlets.', '')),
+  Repo('qarmasha', 'Dart', Tx('Restaurant ordering app on the Dori API.', '')),
+  Repo('soqna', 'Dart', Tx('Sneaker store app on the Souqna API.', '')),
+  Repo('fitflow3', 'Dart', Tx('Fitness & nutrition app with custom charts.', '')),
+  Repo('Translate', 'Dart', Tx('Real-time camera text translation app.', '')),
+  Repo('Quranapp', 'Dart', Tx('Quran reading app in Flutter.', '')),
+  Repo('note_app', 'Dart', Tx('Notes app in Flutter.', '')),
+  Repo('bmicalculator', 'Dart', Tx('BMI calculator in Flutter.', '')),
 ];
 
 // ---------------------------------------------------------------- skills
@@ -389,7 +435,7 @@ class S {
 
   static const projK = Tx('Projects', 'المشاريع');
   static const projT = Tx('My development journey', 'رحلتي في التطوير');
-  static const projP = Tx("Apps I've built while learning and practising Flutter. Each card links to its code on GitHub.", 'تطبيقات بنيتها أثناء تعلم Flutter والتدرب عليه. كل بطاقة ترتبط بالكود على GitHub.');
+  static const projP = Tx("Apps I've designed and built with Flutter, from news and e-commerce to fitness. Each card links to its code on GitHub.", 'تطبيقات بنيتها أثناء تعلم Flutter والتدرب عليه. كل بطاقة ترتبط بالكود على GitHub.');
   static const myRole = Tx('My role:', 'دوري:');
   static const viewProject = Tx('View project', 'عرض المشروع');
 
@@ -399,7 +445,7 @@ class S {
   static const xpT = Tx('Training & experience', 'التدريب والخبرة');
 
   static const ghT = Tx('Building, learning & coding', 'أبني، أتعلم، وأبرمج');
-  static const ghP = Tx('Public repositories on my GitHub, from Flutter apps to C++ programming projects.', 'المستودعات العامة على حسابي في GitHub، من تطبيقات Flutter إلى مشاريع برمجية بلغة C++.');
+  static const ghP = Tx('Public repositories on my GitHub: news, e-commerce, food ordering, fitness and more.', 'المستودعات العامة على حسابي في GitHub، من تطبيقات Flutter إلى مشاريع برمجية بلغة C++.');
   static const ghBtn = Tx('View GitHub profile', 'زيارة حسابي على GitHub');
 
   static const contactK = Tx('Contact', 'تواصل');
