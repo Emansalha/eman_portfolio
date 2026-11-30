@@ -546,20 +546,19 @@ class _DemosSectionState extends State<DemosSection> {
     return '';
   }
 
+  /// Shown until real videos are added: phone mockups with SATR screens.
+  static const _placeholders = [
+    DemoVideo(title: Tx('SATR – Customer app', ''), description: Tx('Video coming soon', ''), poster: 'assets/satr/home.jpg'),
+    DemoVideo(title: Tx('SATR – Shopping & printing', ''), description: Tx('Video coming soon', ''), poster: 'assets/satr/products.jpg'),
+    DemoVideo(title: Tx('SATR – Driver app', ''), description: Tx('Video coming soon', ''), poster: 'assets/satr/driver_route_map.jpg'),
+  ];
+
   @override
   Widget build(BuildContext context) {
+    final shown = (!_loaded || _videos.isNotEmpty) ? _videos : _placeholders;
     return Band(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SectionHead(kicker: context.tx(S.demosK), title: context.tx(S.demosT), lead: context.tx(S.demosP)),
-        if (_loaded && _videos.isEmpty)
-          HoverCard(
-            child: Row(children: [
-              const Icon(Icons.videocam_outlined, color: C.beige),
-              const SizedBox(width: 14),
-              Expanded(child: Text(context.tx(S.demosEmpty), style: const TextStyle(color: C.muted, fontSize: 16))),
-            ]),
-          )
-        else
           LayoutBuilder(builder: (context, box) {
             final cols = box.maxWidth < 560 ? 1 : (box.maxWidth < 900 ? 2 : 3);
             const gap = 40.0;
@@ -571,13 +570,13 @@ class _DemosSectionState extends State<DemosSection> {
                 spacing: gap,
                 runSpacing: 56,
                 children: [
-                  for (var i = 0; i < _videos.length; i++)
+                  for (var i = 0; i < shown.length; i++)
                     SizedBox(
                       width: itemW,
                       child: Reveal(
-                        key: ValueKey(_videos[i].video + _videos[i].link),
+                        key: ValueKey('${shown[i].video}${shown[i].poster}$i'),
                         delay: Duration(milliseconds: 90 * (i % 3)),
-                        child: _VideoPhone(v: _videos[i]),
+                        child: _VideoPhone(v: shown[i]),
                       ),
                     ),
                 ],
