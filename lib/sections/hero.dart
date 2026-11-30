@@ -25,7 +25,7 @@ class Header extends StatelessWidget {
     return Container(
       height: 68,
       decoration: BoxDecoration(
-        color: C.a(C.bg, .92),
+        color: C.a(C.bg, .66),
         border: Border(bottom: BorderSide(color: C.a(C.beige, .14))),
       ),
       padding: EdgeInsets.symmetric(horizontal: g),
