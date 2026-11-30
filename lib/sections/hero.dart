@@ -177,35 +177,6 @@ class _HeroText extends StatelessWidget {
     final titleStyle = TextStyle(fontSize: big, fontWeight: FontWeight.w800, height: 1.06, letterSpacing: -1, color: Colors.white);
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      // availability badge
-      Container(
-        padding: const EdgeInsetsDirectional.fromSTEB(10, 7, 14, 7),
-        decoration: BoxDecoration(
-          color: C.a(C.beige, .12),
-          borderRadius: BorderRadius.circular(99),
-          border: Border.all(color: C.a(C.beige, .4)),
-        ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          AnimatedBuilder(
-            animation: loop,
-            builder: (_, __) {
-              final t = (loop.value * 6) % 1;
-              return Container(
-                width: 9,
-                height: 9,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: C.beige,
-                  boxShadow: [BoxShadow(color: C.a(C.beige, .6 * (1 - t)), spreadRadius: 8 * t)],
-                ),
-              );
-            },
-          ),
-          const SizedBox(width: 10),
-          Text(context.tx(S.available), style: const TextStyle(color: C.beigeLight, fontWeight: FontWeight.w600, fontSize: 14)),
-        ]),
-      ),
-      const SizedBox(height: 22),
       Text(context.tx(S.hi1), style: titleStyle),
       AnimatedBuilder(
         animation: loop,
