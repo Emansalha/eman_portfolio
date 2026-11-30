@@ -22,24 +22,22 @@ flutter run -d chrome
 
 ## 2) إضافة الفيديوهات 🎬
 
-1. انسخي الفيديو (صيغة **mp4**) إلى مجلد `assets/videos/`.
-2. افتحي ملف `lib/content.dart` وابحثي عن `demoVideos`.
-3. اكتبي اسم الملف في السطر `video:`، ثم غيّري العنوان والوصف:
+ضعي ملف الفيديو (mp4) في مجلد `assets/videos/` فقط، فيظهر تلقائياً في قسم **See it in action** داخل إطار جوال، بدون أي تعديل في الكود.
+
+- **العنوان** يُؤخذ من اسم الملف: `satr_my_orders.mp4` يظهر باسم **Satr My Orders**.
+- **صورة الغلاف (اختيارية):** ضعي صورة بنفس اسم الفيديو بجانبه، مثل `satr_my_orders.jpg`.
+- **لعنوان أجمل أو وصف:** أضيفي في `lib/content.dart` داخل `demoVideos`:
 
 ```dart
 DemoVideo(
-  title: Tx('SATR – My Orders', 'سطر – طلباتي'),
-  description: Tx('Placing and tracking an order.', 'تقديم طلب وتتبعه.'),
-  video: 'assets/videos/satr_orders.mp4',
-  poster: 'assets/videos/satr_orders.jpg',   // اختياري: صورة غلاف
+  title: Tx('SATR – My Orders', ''),
+  description: Tx('Placing and tracking an order.', ''),
+  video: 'assets/videos/satr_my_orders.mp4',
 ),
 ```
 
-- لإضافة فيديو جديد: انسخي كتلة `DemoVideo(...)` كاملة والصقيها تحت الكتل الموجودة.
-- إذا لم يكن ملف الفيديو موجوداً في المجلد، تظهر رسالة وزر يفتح الرابط المكتوب في `link:` (رابط Google Drive مثلاً).
-- يمكنك أيضاً إضافة فيديو لأي شاشة في معرض سطر عبر `video:` داخل `Shot(...)`، أو لأي مشروع عبر `video:` داخل `Project(...)`.
-
-**نصائح للفيديو:** اجعليه بين 30 و90 ثانية، وأقل من 25 ميغابايت إن أمكن، ويُفضَّل أن يكون عمودياً ومسجَّلاً من شاشة الجوال.
+بعد إضافة الفيديو أوقفي التطبيق وشغّليه من جديد (`flutter run -d chrome`).
+**نصائح:** اجعلي الفيديو بين 30 و90 ثانية، وأقل من 25 ميغابايت، وعمودياً من شاشة الجوال.
 
 ---
 
