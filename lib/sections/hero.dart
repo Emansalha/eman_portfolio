@@ -243,7 +243,7 @@ class _Mono extends StatelessWidget {
       Text(t, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 17, height: 1));
 }
 
-/// Arch portrait with a floating phone that shows the real SATR screens,
+/// Arch portrait with a floating phone showing a personal mini-app,
 /// rotating beige orbits, soft glow, particles and a glass name card.
 class _Stage extends StatelessWidget {
   const _Stage({required this.loop, required this.compact});
@@ -252,7 +252,6 @@ class _Stage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screens = showcaseImages();
     return LayoutBuilder(builder: (context, box) {
       final w = box.maxWidth;
       final h = box.maxHeight;
@@ -269,7 +268,7 @@ class _Stage extends StatelessWidget {
       );
       return AnimatedBuilder(
         animation: loop,
-        child: ScreensPhone(images: screens, radius: 30),
+        child: PhoneFrame(radius: 30, child: _ProfileScreen(loop: loop)),
         builder: (context, phone) {
           final v = loop.value;
           final drift = math.sin(v * math.pi * 2 * 1.5);
@@ -383,7 +382,7 @@ class _Stage extends StatelessWidget {
               bottom: h * .06 + 4 * bob,
               child: const _NameCard(),
             ),
-            // floating phone with the real app screens
+            // floating phone with a personal mini-app
             PositionedDirectional(
               start: 0,
               bottom: h * .02 + 10 * bob,
@@ -391,8 +390,6 @@ class _Stage extends StatelessWidget {
               child: Transform.rotate(
                 angle: (context.isAr ? 6 : -6) * math.pi / 180,
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  const _AppPill(),
-                  const SizedBox(height: 10),
                   DecoratedBox(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30),
@@ -413,28 +410,181 @@ class _Stage extends StatelessWidget {
   }
 }
 
-/// Small glass label above the hero phone.
-class _AppPill extends StatelessWidget {
-  const _AppPill();
+/// A mini "portfolio app" drawn inside the hero phone: profile, skills,
+/// projects (the highlighted one cycles) and a bottom bar.
+/// Built at a fixed 300×633 design size and scaled to fit the phone.
+class _ProfileScreen extends StatelessWidget {
+  const _ProfileScreen({required this.loop});
+  final Animation<double> loop;
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(99),
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          decoration: BoxDecoration(
-            color: C.a(const Color(0xFF14110E), .6),
-            borderRadius: BorderRadius.circular(99),
-            border: Border.all(color: C.a(C.beigeLight, .3)),
+    const ink = Color(0xFFF3EEE7);
+    const card = Color(0xFF181614);
+    const skills = ['Flutter', 'Dart', 'Firebase', 'Git'];
+    return Container(
+      color: const Color(0xFF0E0D0C),
+      child: FittedBox(
+        fit: BoxFit.cover,
+        alignment: Alignment.topCenter,
+        child: SizedBox(
+          width: 300,
+          height: 633,
+          child: AnimatedBuilder(
+            animation: loop,
+            builder: (context, _) {
+              final shown = math.min(3, projects.length);
+              final active = shown == 0 ? 0 : (loop.value * 14 / 2.2).floor() % shown;
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  // status bar
+                  Row(children: [
+                    const Text('9:41', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ink)),
+                    const Spacer(),
+                    for (final wdt in [14.0, 12.0, 20.0])
+                      Container(
+                        margin: const EdgeInsets.only(left: 5),
+                        width: wdt,
+                        height: 8,
+                        decoration: BoxDecoration(color: C.a(ink, .8), borderRadius: BorderRadius.circular(3)),
+                      ),
+                  ]),
+                  const SizedBox(height: 26),
+                  // profile header
+                  Row(children: [
+                    Container(
+                      width: 56,
+                      height: 56,
+                      padding: const EdgeInsets.all(2.5),
+                      decoration: const BoxDecoration(shape: BoxShape.circle, gradient: C.beigeGradient),
+                      child: ClipOval(
+                        child: AssetOr(
+                          Profile.avatar,
+                          alignment: const Alignment(0, -.3),
+                          fallback: Container(color: C.surface2, alignment: Alignment.center, child: const Text('ES', style: TextStyle(color: C.beige, fontWeight: FontWeight.w800))),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    const Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('Eman Salha', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: ink)),
+                        SizedBox(height: 2),
+                        Text('Computer Engineer', style: TextStyle(fontSize: 12.5, color: C.beigeLight)),
+                      ]),
+                    ),
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: C.a(C.beige, .5))),
+                      child: const Icon(Icons.notifications_none_rounded, size: 18, color: C.beigeLight),
+                    ),
+                  ]),
+                  const SizedBox(height: 22),
+                  // highlight card
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFFE8D5BC), Color(0xFFC9A57E), Color(0xFF8C6A4A)],
+                      ),
+                    ),
+                    child: Row(children: [
+                      const Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('Mobile apps', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: C.onBeige)),
+                          SizedBox(height: 4),
+                          Text('Ideas into\nelegant apps', style: TextStyle(fontSize: 19, height: 1.15, fontWeight: FontWeight.w800, color: C.onBeige)),
+                        ]),
+                      ),
+                      Transform.rotate(
+                        angle: loop.value * math.pi * 2,
+                        child: const Icon(Icons.auto_awesome, size: 34, color: C.onBeige),
+                      ),
+                    ]),
+                  ),
+                  const SizedBox(height: 20),
+                  const Text('Skills', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: ink)),
+                  const SizedBox(height: 10),
+                  Wrap(spacing: 7, runSpacing: 7, children: [
+                    for (final sk in skills)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: C.a(C.beige, .12),
+                          borderRadius: BorderRadius.circular(99),
+                          border: Border.all(color: C.a(C.beige, .3)),
+                        ),
+                        child: Text(sk, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: C.beigeLight)),
+                      ),
+                  ]),
+                  const SizedBox(height: 20),
+                  Row(children: [
+                    const Text('Projects', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: ink)),
+                    const Spacer(),
+                    Text('${projects.length}', style: TextStyle(fontSize: 12, color: C.a(ink, .6))),
+                  ]),
+                  const SizedBox(height: 10),
+                  for (var i = 0; i < shown; i++)
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 450),
+                      curve: Curves.easeOut,
+                      margin: const EdgeInsets.only(bottom: 8),
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: i == active ? C.a(C.beige, .14) : card,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: i == active ? C.beige : const Color(0xFF26221E)),
+                      ),
+                      child: Row(children: [
+                        Container(
+                          width: 34,
+                          height: 34,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: i == active ? C.beige : const Color(0xFF26221E),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(projects[i].glyph,
+                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: i == active ? C.onBeige : C.beigeLight)),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text(projects[i].name, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: ink)),
+                            Text(projects[i].tech.join(' · '), style: TextStyle(fontSize: 10.5, color: C.a(ink, .55))),
+                          ]),
+                        ),
+                        Icon(Icons.arrow_forward_ios_rounded, size: 12, color: i == active ? C.beige : C.a(ink, .35)),
+                      ]),
+                    ),
+                  const Spacer(),
+                  // bottom bar
+                  Container(
+                    height: 54,
+                    decoration: BoxDecoration(color: card, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFF26221E))),
+                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                      for (final (idx, ic) in [Icons.home_rounded, Icons.grid_view_rounded, Icons.chat_bubble_outline_rounded, Icons.person_outline_rounded].indexed)
+                        Container(
+                          width: 40,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            color: idx == 0 ? C.beige : Colors.transparent,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(ic, size: 19, color: idx == 0 ? C.onBeige : C.a(ink, .6)),
+                        ),
+                    ]),
+                  ),
+                ]),
+              );
+            },
           ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Container(width: 7, height: 7, decoration: const BoxDecoration(color: C.beige, shape: BoxShape.circle)),
-            const SizedBox(width: 8),
-            const Text('Live from SATR', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: C.beigeLight)),
-          ]),
         ),
       ),
     );
