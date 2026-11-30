@@ -44,7 +44,8 @@ class DemoVideo {
   /// Video file in assets/videos/, e.g. 'assets/videos/satr_orders.mp4'.
   final String video;
 
-  /// Optional cover image shown before playing, e.g. 'assets/videos/satr_orders.jpg'.
+  /// Image shown inside the phone until the video plays (any screenshot works),
+  /// e.g. 'assets/satr/home.jpg'.
   final String poster;
 
   /// Optional backup link (Google Drive, YouTube…) used when [video] is empty.
@@ -64,18 +65,21 @@ const List<DemoVideo> demoVideos = [
     title: Tx('App demo 1', 'عرض التطبيق 1'),
     description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
     video: 'assets/videos/demo1.mp4',
+    poster: 'assets/satr/home.jpg',
     link: 'https://drive.google.com/file/d/1unrTisqzIf59UcNCKq56lCAWI_8CNljT/view',
   ),
   DemoVideo(
     title: Tx('App demo 2', 'عرض التطبيق 2'),
     description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
     video: 'assets/videos/demo2.mp4',
+    poster: 'assets/satr/products.jpg',
     link: 'https://drive.google.com/file/d/1hF_X3qkZwGwO6bdMgHR95fihzwggocbp/view',
   ),
   DemoVideo(
     title: Tx('App demo 3', 'عرض التطبيق 3'),
     description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
     video: 'assets/videos/demo3.mp4',
+    poster: 'assets/satr/driver_route_map.jpg',
     link: 'https://drive.google.com/file/d/14uv71uET1N6ZTvrcNhCyrw8plXDVqIA1/view',
   ),
 ];
