@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -54,43 +52,46 @@ class AboutSection extends StatelessWidget {
       delay: const Duration(milliseconds: 120),
       child: Column(children: [
         for (var i = 0; i < journey.length; i++)
-          IntrinsicHeight(
-            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Column(children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: i == journey.length - 1 ? C.beige : C.surface2,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: C.a(C.beige, .4)),
-                  ),
-                  child: Text('${i + 1}',
-                      style: TextStyle(fontWeight: FontWeight.w800, color: i == journey.length - 1 ? C.onBeige : C.beigeLight)),
-                ),
-                if (i < journey.length - 1)
-                  Expanded(
-                    child: Container(
-                      width: 2,
-                      decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [C.beige, C.line])),
+          Padding(
+            padding: EdgeInsets.only(bottom: i < journey.length - 1 ? 26 : 0),
+            child: IntrinsicHeight(
+              child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Column(children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: i == journey.length - 1 ? C.beige : C.surface2,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: C.a(C.beige, .4)),
                     ),
+                    child: Text('${i + 1}',
+                        style: TextStyle(fontWeight: FontWeight.w800, color: i == journey.length - 1 ? C.onBeige : C.beigeLight)),
                   ),
-              ]),
-              const SizedBox(width: 18),
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: i < journey.length - 1 ? 26 : 0, top: 2),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(context.tx(journey[i].title), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
-                    const SizedBox(height: 2),
-                    Text(context.tx(journey[i].meta), style: const TextStyle(color: C.beigeLight, fontWeight: FontWeight.w600, fontSize: 14)),
-                    const SizedBox(height: 6),
-                    Text(context.tx(journey[i].text), style: const TextStyle(color: C.muted, fontSize: 15.5, height: 1.55)),
-                  ]),
+                  if (i < journey.length - 1)
+                    Expanded(
+                      child: Container(
+                        width: 2,
+                        decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [C.beige, C.line])),
+                      ),
+                    ),
+                ]),
+                const SizedBox(width: 18),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(context.tx(journey[i].title), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
+                      const SizedBox(height: 2),
+                      Text(context.tx(journey[i].meta), style: const TextStyle(color: C.beigeLight, fontWeight: FontWeight.w600, fontSize: 14)),
+                      const SizedBox(height: 6),
+                      Text(context.tx(journey[i].text), style: const TextStyle(color: C.muted, fontSize: 15.5, height: 1.55)),
+                    ]),
+                  ),
                 ),
-              ),
-            ]),
+              ]),
+            ),
           ),
       ]),
     );
@@ -214,8 +215,6 @@ class _SatrSectionState extends State<SatrSection> {
       border: true,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SectionHead(kicker: context.tx(S.satrK), title: context.tx(S.satrT)),
-        const _Showcase(),
-        SizedBox(height: phone ? 40 : 64),
         narrow
             ? Column(children: [overview, const SizedBox(height: 24), mine])
             : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -249,9 +248,9 @@ class _SatrSectionState extends State<SatrSection> {
         ),
         const SizedBox(height: 22),
         LayoutBuilder(builder: (context, box) {
-          final cols = box.maxWidth < 640 ? 2 : 4;
-          final gap = box.maxWidth < 640 ? 16.0 : 28.0;
-          final tileW = ((box.maxWidth - gap * (cols - 1)) / cols).clamp(0.0, 230.0).toDouble();
+          final cols = box.maxWidth < 640 ? 2 : (box.maxWidth < 960 ? 3 : 6);
+          final gap = box.maxWidth < 640 ? 12.0 : 16.0;
+          final tileW = ((box.maxWidth - gap * (cols - 1)) / cols).floorToDouble();
           return Wrap(
             spacing: gap,
             runSpacing: gap,
@@ -290,64 +289,6 @@ class _SatrSectionState extends State<SatrSection> {
         ]),
       ]),
     );
-  }
-}
-
-/// Three fanned phones showing the real SATR screens.
-class _Showcase extends StatelessWidget {
-  const _Showcase();
-
-  @override
-  Widget build(BuildContext context) {
-    final imgs = showcaseImages();
-    if (imgs.isEmpty) return const SizedBox();
-    // split the screenshots across the three phones
-    List<String> pick(int k) => [for (var i = k; i < imgs.length; i += 3) imgs[i]];
-    return LayoutBuilder(builder: (context, box) {
-      final w = box.maxWidth;
-      final center = math.min(w * .3, 250.0);
-      final side = center * .84;
-      final h = center * 19 / 9 + 40;
-      Widget glow = Positioned.fill(
-        child: DecoratedBox(
-          decoration: BoxDecoration(gradient: RadialGradient(colors: [C.a(C.beige, .18), Colors.transparent], radius: .55)),
-        ),
-      );
-      Widget sidePhone(int k, double deg, double dx) => Transform.translate(
-            offset: Offset(dx, 28),
-            child: Transform.rotate(
-              angle: deg * math.pi / 180,
-              child: SizedBox(
-                width: side,
-                child: Opacity(
-                  opacity: .9,
-                  child: ScreensPhone(images: pick(k), radius: 30, interval: Duration(milliseconds: 3600 + 400 * k)),
-                ),
-              ),
-            ),
-          );
-      return Reveal(
-        child: SizedBox(
-          height: h,
-          width: double.infinity,
-          child: Stack(alignment: Alignment.center, clipBehavior: Clip.none, children: [
-            glow,
-            sidePhone(1, -7, -center * .62),
-            sidePhone(2, 7, center * .62),
-            SizedBox(
-              width: center,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(34),
-                  boxShadow: [BoxShadow(color: C.a(C.beige, .22), blurRadius: 60, spreadRadius: -10)],
-                ),
-                child: ScreensPhone(images: pick(0), radius: 34),
-              ),
-            ),
-          ]),
-        ),
-      );
-    });
   }
 }
 
@@ -438,20 +379,23 @@ class _Flow extends StatelessWidget {
     if (vertical) {
       return Column(children: [
         for (var i = 0; i < S.flow.length; i++)
-          IntrinsicHeight(
-            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Column(children: [
-                station(i),
-                if (i < S.flow.length - 1) Expanded(child: Container(width: 2, color: C.a(C.beige, .5))),
-              ]),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(top: 17, bottom: i < S.flow.length - 1 ? 22 : 0),
-                  child: Text(context.tx(S.flow[i]), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15.5)),
+          Padding(
+            padding: EdgeInsets.only(bottom: i < S.flow.length - 1 ? 22 : 0),
+            child: IntrinsicHeight(
+              child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Column(children: [
+                  station(i),
+                  if (i < S.flow.length - 1) Expanded(child: Container(width: 2, color: C.a(C.beige, .5))),
+                ]),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 17),
+                    child: Text(context.tx(S.flow[i]), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15.5)),
+                  ),
                 ),
-              ),
-            ]),
+              ]),
+            ),
           ),
       ]);
     }
@@ -481,108 +425,31 @@ class _Flow extends StatelessWidget {
 
 // ====================================================================== demos
 
-class DemosSection extends StatefulWidget {
+class DemosSection extends StatelessWidget {
   const DemosSection({super.key});
 
   @override
-  State<DemosSection> createState() => _DemosSectionState();
-}
-
-class _DemosSectionState extends State<DemosSection> {
-  List<DemoVideo> _videos = const [];
-  bool _loaded = false;
-
-  static final _videoExt = RegExp(r'\.(mp4|webm|mov|m4v)$', caseSensitive: false);
-  static final _imageExt = ['.jpg', '.jpeg', '.png', '.webp'];
-
-  @override
-  void initState() {
-    super.initState();
-    _scan();
-  }
-
-  /// Lists every video bundled in assets/videos/ and merges it with the
-  /// optional titles/descriptions written in content.dart.
-  Future<void> _scan() async {
-    var list = <DemoVideo>[for (final d in demoVideos) if (d.link.isNotEmpty) d];
-    try {
-      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-      final all = manifest.listAssets();
-      final files = all.where((a) => a.startsWith('assets/videos/') && _videoExt.hasMatch(a)).toList()..sort();
-      final configured = {for (final d in demoVideos) d.video: d};
-      list = [
-        for (final f in files)
-          configured[f] ??
-              DemoVideo(title: Tx(_titleFrom(f), ''), description: const Tx('', ''), video: f, poster: _posterFor(f, all)),
-        for (final d in demoVideos)
-          if (d.video.isEmpty && d.link.isNotEmpty) d,
-      ];
-    } catch (_) {}
-    if (mounted) setState(() {
-      _videos = list;
-      _loaded = true;
-    });
-  }
-
-  static String _base(String path) {
-    final name = path.split('/').last;
-    final dot = name.lastIndexOf('.');
-    return dot > 0 ? name.substring(0, dot) : name;
-  }
-
-  static String _titleFrom(String path) => _base(path)
-      .split(RegExp(r'[_\-\s]+'))
-      .where((w) => w.isNotEmpty)
-      .map((w) => w[0].toUpperCase() + w.substring(1))
-      .join(' ');
-
-  static String _posterFor(String video, List<String> all) {
-    final stem = video.substring(0, video.lastIndexOf('.'));
-    for (final ext in _imageExt) {
-      for (final candidate in [stem + ext, stem + ext.toUpperCase()]) {
-        if (all.contains(candidate)) return candidate;
-      }
-    }
-    return '';
-  }
-
-  /// Shown until real videos are added: phone mockups with SATR screens.
-  static const _placeholders = [
-    DemoVideo(title: Tx('SATR – Customer app', ''), description: Tx('Video coming soon', ''), poster: 'assets/satr/home.jpg'),
-    DemoVideo(title: Tx('SATR – Shopping & printing', ''), description: Tx('Video coming soon', ''), poster: 'assets/satr/products.jpg'),
-    DemoVideo(title: Tx('SATR – Driver app', ''), description: Tx('Video coming soon', ''), poster: 'assets/satr/driver_route_map.jpg'),
-  ];
-
-  @override
   Widget build(BuildContext context) {
-    final shown = (!_loaded || _videos.isNotEmpty) ? _videos : _placeholders;
     return Band(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SectionHead(kicker: context.tx(S.demosK), title: context.tx(S.demosT), lead: context.tx(S.demosP)),
-          LayoutBuilder(builder: (context, box) {
-            final cols = box.maxWidth < 560 ? 1 : (box.maxWidth < 900 ? 2 : 3);
-            const gap = 40.0;
-            final itemW = ((box.maxWidth - gap * (cols - 1)) / cols).clamp(0.0, 290.0).toDouble();
-            return SizedBox(
-              width: double.infinity,
-              child: Wrap(
-                alignment: WrapAlignment.center,
-                spacing: gap,
-                runSpacing: 56,
-                children: [
-                  for (var i = 0; i < shown.length; i++)
-                    SizedBox(
-                      width: itemW,
-                      child: Reveal(
-                        key: ValueKey('${shown[i].video}${shown[i].poster}$i'),
-                        delay: Duration(milliseconds: 90 * (i % 3)),
-                        child: _VideoPhone(v: shown[i]),
-                      ),
-                    ),
-                ],
-              ),
-            );
-          }),
+        LayoutBuilder(builder: (context, box) {
+          final cols = box.maxWidth < 560 ? 1 : (box.maxWidth < 900 ? 2 : 3);
+          const gap = 40.0;
+          final itemW = ((box.maxWidth - gap * (cols - 1)) / cols).clamp(0.0, 290.0).toDouble();
+          return SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: gap,
+              runSpacing: 56,
+              children: [
+                for (var i = 0; i < demoVideos.length; i++)
+                  SizedBox(width: itemW, child: Reveal(delay: Duration(milliseconds: 90 * i), child: _VideoPhone(v: demoVideos[i]))),
+              ],
+            ),
+          );
+        }),
       ]),
     );
   }
@@ -609,105 +476,9 @@ class _VideoPhone extends StatelessWidget {
       ]),
       const SizedBox(height: 22),
       Text(context.tx(v.title), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
-      if (context.tx(v.description).isNotEmpty) ...[
-        const SizedBox(height: 4),
-        Text(context.tx(v.description), textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontSize: 14.5)),
-      ],
+      const SizedBox(height: 4),
+      Text(context.tx(v.description), textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontSize: 14.5)),
     ]);
-  }
-}
-
-// ====================================================================== projects
-
-class ProjectsSection extends StatelessWidget {
-  const ProjectsSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final w = MediaQuery.sizeOf(context).width;
-    final cols = w < 640 ? 1 : (w < 1000 ? 2 : 4);
-    return Band(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionHead(kicker: context.tx(S.projK), title: context.tx(S.projT), lead: context.tx(S.projP)),
-        Grid(cols: cols, children: [
-          for (var i = 0; i < projects.length; i++) Reveal(delay: Duration(milliseconds: 70 * i), child: _ProjectCard(p: projects[i], seed: i)),
-        ]),
-      ]),
-    );
-  }
-}
-
-class _ProjectCard extends StatelessWidget {
-  const _ProjectCard({required this.p, required this.seed});
-  final Project p;
-  final int seed;
-
-  @override
-  Widget build(BuildContext context) {
-    final tint = [const Color(0xFF3A2E22), const Color(0xFF2B2A26), const Color(0xFF33291F), const Color(0xFF2A2420)][seed % 4];
-    return HoverCard(
-      padding: EdgeInsets.zero,
-      onTap: p.link.isNotEmpty ? () => openUrl(p.link) : (p.repo.isNotEmpty ? () => openUrl(p.repo) : null),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        AspectRatio(
-          aspectRatio: 16 / 9,
-          child: AssetOr(
-            p.cover,
-            fallback: Container(
-              decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [C.bg2, tint])),
-              child: Stack(children: [
-                PositionedDirectional(
-                  end: -30,
-                  bottom: -40,
-                  child: Container(width: 140, height: 140, decoration: BoxDecoration(shape: BoxShape.circle, color: C.a(C.beige, .14))),
-                ),
-                Center(
-                  child: FractionallySizedBox(
-                    heightFactor: .72,
-                    child: AspectRatio(
-                      aspectRatio: 104 / 150,
-                      child: Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(color: C.phone, borderRadius: BorderRadius.circular(16), border: Border.all(color: C.phoneEdge, width: 2)),
-                        child: Container(
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(color: const Color(0xFFEFE4D6), borderRadius: BorderRadius.circular(10)),
-                          child: Text(p.glyph, style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: Color(0xFF171513))),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ]),
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(p.name, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Colors.white)),
-            const SizedBox(height: 8),
-            Text(context.tx(p.description), style: const TextStyle(height: 1.55)),
-            const SizedBox(height: 12),
-            Wrap(spacing: 6, runSpacing: 6, children: [for (final t in p.tech) Tag(t)]),
-            const SizedBox(height: 12),
-            Text.rich(TextSpan(children: [
-              TextSpan(text: '${context.tx(S.myRole)} ', style: const TextStyle(color: C.muted)),
-              TextSpan(text: context.tx(p.role), style: const TextStyle(fontWeight: FontWeight.w700)),
-            ]), style: const TextStyle(fontSize: 14)),
-          ]),
-        ),
-        const Spacer(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-          child: Wrap(spacing: 8, runSpacing: 8, children: [
-            if (p.video.isNotEmpty)
-              BeigeButton(label: context.tx(S.watch), icon: Icons.play_arrow_rounded, onTap: () => showVideo(context, asset: p.video, title: p.name)),
-            if (p.repo.isNotEmpty) LineButton(label: context.tx(S.viewProject), icon: Icons.code, onTap: () => openUrl(p.repo)),
-          ]),
-        ),
-      ]),
-    );
   }
 }
 
@@ -1017,7 +788,6 @@ class FooterSection extends StatelessWidget {
                 for (final e in [
                   MapEntry('about', S.navAbout),
                   MapEntry('satr', S.navSatr),
-                  MapEntry('projects', S.navProjects),
                   MapEntry('contact', S.navContact),
                 ])
                   InkWell(onTap: () => onNav(e.key), child: Text(context.tx(e.value), style: linkStyle)),

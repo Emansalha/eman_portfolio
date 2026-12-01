@@ -44,8 +44,7 @@ class DemoVideo {
   /// Video file in assets/videos/, e.g. 'assets/videos/satr_orders.mp4'.
   final String video;
 
-  /// Image shown inside the phone until the video plays (any screenshot works),
-  /// e.g. 'assets/satr/home.jpg'.
+  /// Optional cover image shown before playing, e.g. 'assets/videos/satr_orders.jpg'.
   final String poster;
 
   /// Optional backup link (Google Drive, YouTube…) used when [video] is empty.
@@ -60,26 +59,45 @@ class DemoVideo {
   });
 }
 
-/// Demo videos are found AUTOMATICALLY: drop any .mp4 into assets/videos/
-/// and it appears in the "See it in action" section, inside a phone.
-///   • Title  = the file name, e.g. satr_my_orders.mp4 → "Satr My Orders"
-///   • Cover  = an image with the same name next to it (satr_my_orders.jpg), optional
-///
-/// Want a nicer title or a description? Add an entry here with the same file:
-///   DemoVideo(
-///     title: Tx('SATR – My Orders', ''),
-///     description: Tx('Placing and tracking an order.', ''),
-///     video: 'assets/videos/satr_my_orders.mp4',
-///   ),
-const List<DemoVideo> demoVideos = [];
+const List<DemoVideo> demoVideos = [
+  DemoVideo(
+    title: Tx('App demo 1', 'عرض التطبيق 1'),
+    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
+    video: 'assets/videos/demo1.mp4',
+    link: 'https://drive.google.com/file/d/1unrTisqzIf59UcNCKq56lCAWI_8CNljT/view',
+  ),
+  DemoVideo(
+    title: Tx('App demo 2', 'عرض التطبيق 2'),
+    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
+    video: 'assets/videos/demo2.mp4',
+    link: 'https://drive.google.com/file/d/1hF_X3qkZwGwO6bdMgHR95fihzwggocbp/view',
+  ),
+  DemoVideo(
+    title: Tx('App demo 3', 'عرض التطبيق 3'),
+    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
+    video: 'assets/videos/demo3.mp4',
+    link: 'https://drive.google.com/file/d/14uv71uET1N6ZTvrcNhCyrw8plXDVqIA1/view',
+  ),
+  DemoVideo(
+    title: Tx('App demo 4', 'عرض التطبيق 4'),
+    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
+    video: 'assets/videos/demo4.mp4',
+    link: 'https://drive.google.com/file/d/14uv71uET1N6ZTvrcNhCyrw8plXDVqIA1/view',
+  ),  DemoVideo(
+    title: Tx('App demo 5', 'عرض التطبيق 5'),
+    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
+    video: 'assets/videos/demo5.mp4',
+    link: 'https://drive.google.com/file/d/14uv71uET1N6ZTvrcNhCyrw8plXDVqIA1/view',
+  ),
+];
 
 // ---------------------------------------------------------------- SATR gallery
-/// Categories: splash, home, shop, print, assistant, checkout, driver
+/// Categories: auth, onboard, home, shop, orders, tracking, driver, extra
 class Shot {
   final String category;
   final Tx caption;
 
-  /// Screenshot in assets/satr/, e.g. 'assets/satr/login.jpg'.
+  /// Screenshot in assets/satr/, e.g. 'assets/satr/login.png'.
   final String image;
 
   /// Optional short video in assets/videos/ for this screen.
@@ -89,28 +107,34 @@ class Shot {
 }
 
 const List<Shot> satrShots = [
-  Shot('splash', Tx('Splash screen', 'شاشة البداية'), image: 'assets/satr/splash.jpg'),
-  Shot('home', Tx('Customer home', 'الرئيسية للعميل'), image: 'assets/satr/home.jpg'),
-  Shot('shop', Tx('Products & cart', 'المنتجات والسلة'), image: 'assets/satr/products.jpg'),
-  Shot('print', Tx('Printing services', 'خدمات الطباعة'), image: 'assets/satr/print_services.jpg'),
-  Shot('print', Tx('Printing tab', 'قسم الطباعة'), image: 'assets/satr/print_tab.jpg'),
-  Shot('print', Tx('Upload files to print', 'رفع ملفات الطباعة'), image: 'assets/satr/print_upload.jpg'),
-  Shot('assistant', Tx('AI shopping assistant', 'مساعد التسوق الذكي'), image: 'assets/satr/ai_assistant.jpg'),
-  Shot('checkout', Tx('Payment review', 'مراجعة الدفع'), image: 'assets/satr/payment_review.jpg'),
-  Shot('driver', Tx('Driver dashboard', 'لوحة السائق'), image: 'assets/satr/driver_home.jpg'),
-  Shot('driver', Tx('Available orders', 'الطلبات المتاحة'), image: 'assets/satr/driver_available_orders.jpg'),
-  Shot('driver', Tx('Delivery route on map', 'مسار التوصيل على الخريطة'), image: 'assets/satr/driver_route_map.jpg'),
-  Shot('driver', Tx('Delivery confirmation code', 'كود تأكيد التسليم'), image: 'assets/satr/driver_confirm_code.jpg'),
+
+  Shot('splash', Tx('Splash screen', ''), image: 'assets/satr/IMG-20261107-WA0007.jpg'),
+  Shot('home', Tx('Customer home', ''), image: 'assets/satr/IMG-20261107-WA0016.jpg'),
+  Shot('shop', Tx('Products & cart', ''), image: 'assets/satr/IMG-20261107-WA0009.jpg'),
+  Shot('print', Tx('Printing services', ''), image: 'assets/satr/IMG-20261102-WA0000.jpg'),
+  Shot('print', Tx('Printing tab', ''), image: 'assets/satr/IMG-20261107-WA0010.jpg'),
+  Shot('print', Tx('Upload files to print', ''), image: 'assets/satr/IMG-20261102-WA0002.jpg'),
+  Shot('assistant', Tx('AI shopping assistant', ''), image: 'assets/satr/IMG-20261107-WA0011.jpg'),
+  Shot('checkout', Tx('Payment review', ''), image: 'assets/satr/IMG-20261107-WA0015.jpg'),
+  Shot('driver', Tx('Driver dashboard', ''), image: 'assets/satr/IMG-20261107-WA0017.jpg'),
+  Shot('driver', Tx('Available orders', ''), image: 'assets/satr/IMG-20261107-WA0018.jpg'),
+  Shot('driver', Tx('Delivery route on map', ''), image: 'assets/satr/IMG-20261107-WA0022.jpg'),
+  Shot('driver', Tx('Delivery confirmation code', ''), image: 'assets/satr/IMG-20261107-WA0020.jpg'),
 ];
 
 const Map<String, Tx> shotCategories = {
-  'splash': Tx('Splash', 'البداية'),
-  'home': Tx('Home', 'الرئيسية'),
+  'splash': Tx('Splash', 'شاشة البداية'),
+  'auth': Tx('Authentication', 'تسجيل الدخول'),
+  'onboard': Tx('Onboarding', 'الترحيب'),
+  'home': Tx('Home', 'الشاشة الرئيسية'),
   'shop': Tx('Shopping', 'التسوق'),
   'print': Tx('Printing', 'الطباعة'),
   'assistant': Tx('AI assistant', 'المساعد الذكي'),
-  'checkout': Tx('Checkout', 'الدفع'),
+  'checkout': Tx('Checkout', 'إتمام الطلب'),
+  'orders': Tx('My Orders', 'طلباتي'),
+  'tracking': Tx('Order tracking', 'تتبع الطلب'),
   'driver': Tx('Driver app', 'تطبيق السائق'),
+  'extra': Tx('Additional features', 'ميزات إضافية'),
 };
 
 // ---------------------------------------------------------------- projects
@@ -145,50 +169,6 @@ class Project {
 }
 
 const List<Project> projects = [
-  Project(
-    name: 'Gaza Now',
-    glyph: 'GN',
-    description: Tx(
-      'Arabic news app that brings real, illustrated news on Gaza and Palestine from ten trusted outlets via RSS, plus a live Telegram-style reporters channel.',
-      'تطبيق أخبار عربي يجمع أخبار غزة وفلسطين الحقيقية بالصور من عشر مؤسسات إعلامية موثوقة عبر RSS، مع قناة مراسلين مباشرة.',
-    ),
-    role: Tx('Personal project', 'مشروع شخصي'),
-    tech: ['Flutter', 'Dart', 'RSS', 'REST API'],
-    repo: 'https://github.com/Emansalha/gaza_now',
-  ),
-  Project(
-    name: 'Qarmasha',
-    glyph: 'Q',
-    description: Tx(
-      'Restaurant app for dine-in table orders or delivery: full menu, cart, order tracking and an owner dashboard, connected to the Dori API.',
-      'تطبيق مطعم للطلب على الطاولة أو بالتوصيل: منيو كامل وسلة وتتبع الطلب ولوحة لصاحب المطعم، مربوط بـ Dori API.',
-    ),
-    role: Tx('Personal project', 'مشروع شخصي'),
-    tech: ['Flutter', 'Dart', 'REST API'],
-    repo: 'https://github.com/Emansalha/qarmasha',
-  ),
-  Project(
-    name: 'Souqna Sneakers',
-    glyph: 'S',
-    description: Tx(
-      'Modern sneaker store app connected to the Souqna platform API, with categories, promo banners and EU shoe sizes.',
-      'متجر أحذية رياضية عصري مربوط بـ API منصة سوقنا، مع تصنيفات وبنرات عروض ومقاسات أوروبية.',
-    ),
-    role: Tx('Personal project', 'مشروع شخصي'),
-    tech: ['Flutter', 'Dart', 'REST API'],
-    repo: 'https://github.com/Emansalha/soqna',
-  ),
-  Project(
-    name: 'FitFlow',
-    glyph: 'F',
-    description: Tx(
-      'Fitness and nutrition app with workouts, activity rings and charts drawn with CustomPainter, built without third-party packages.',
-      'تطبيق لياقة وتغذية فيه تمارين وحلقات نشاط ورسوم بيانية مرسومة بـ CustomPainter، بدون حزم خارجية.',
-    ),
-    role: Tx('Personal project', 'مشروع شخصي'),
-    tech: ['Flutter', 'Dart', 'CustomPainter'],
-    repo: 'https://github.com/Emansalha/fitflow3',
-  ),
   Project(
     name: 'Translate',
     glyph: 'Aa',
@@ -235,14 +215,12 @@ class Repo {
 }
 
 const List<Repo> repos = [
-  Repo('gaza_now', 'Dart', Tx('Gaza & Palestine news app from trusted outlets.', '')),
-  Repo('qarmasha', 'Dart', Tx('Restaurant ordering app on the Dori API.', '')),
-  Repo('soqna', 'Dart', Tx('Sneaker store app on the Souqna API.', '')),
-  Repo('fitflow3', 'Dart', Tx('Fitness & nutrition app with custom charts.', '')),
-  Repo('Translate', 'Dart', Tx('Real-time camera text translation app.', '')),
-  Repo('Quranapp', 'Dart', Tx('Quran reading app in Flutter.', '')),
-  Repo('note_app', 'Dart', Tx('Notes app in Flutter.', '')),
-  Repo('bmicalculator', 'Dart', Tx('BMI calculator in Flutter.', '')),
+  Repo('Translate', 'Dart', Tx('Real-time camera text translation app.', 'تطبيق ترجمة فورية للنص عبر الكاميرا.')),
+  Repo('Quranapp', 'Dart', Tx('Quran reading app in Flutter.', 'تطبيق قراءة القرآن بـ Flutter.')),
+  Repo('note_app', 'Dart', Tx('Notes app in Flutter.', 'تطبيق ملاحظات بـ Flutter.')),
+  Repo('bmicalculator', 'Dart', Tx('BMI calculator in Flutter.', 'حاسبة مؤشر كتلة الجسم بـ Flutter.')),
+  Repo('gazaedu', 'C++', Tx('C++ programming project.', 'مشروع برمجي بلغة C++.')),
+  Repo('todoapp', 'C++', Tx('To-do list program in C++.', 'برنامج قائمة مهام بلغة C++.')),
 ];
 
 // ---------------------------------------------------------------- skills
@@ -324,6 +302,7 @@ class S {
   static const navContact = Tx('Contact', 'تواصل');
   static const langButton = Tx('عربي', 'EN');
 
+  static const available = Tx('Available for opportunities', 'متاحة لفرص العمل');
   static const hi1 = Tx("Hi, I'm", 'مرحباً، أنا');
   static const hi2 = Tx('Eman Salha.', 'إيمان صالحة.');
   static const role = Tx('Computer Engineer & Flutter Mobile App Developer', 'مهندسة حاسوب ومطوّرة تطبيقات موبايل بـ Flutter');
@@ -417,15 +396,14 @@ class S {
 
   static const demosK = Tx('Demos', 'عروض');
   static const demosT = Tx('See it in action', 'شاهد التطبيقات وهي تعمل');
-  static const demosP = Tx('Screen recordings of my apps running. Tap a phone to watch.', 'تسجيلات شاشة لتطبيقاتي أثناء التشغيل. اضغط تشغيل للمشاهدة.');
+  static const demosP = Tx('Screen recordings of my apps running. Press play to watch.', 'تسجيلات شاشة لتطبيقاتي أثناء التشغيل. اضغط تشغيل للمشاهدة.');
   static const watch = Tx('Watch demo', 'شاهد العرض');
-  static const demosEmpty = Tx('Demo videos are on the way.', 'الفيديوهات قريباً.');
   static const videoMissing = Tx('This video is not available yet.', 'هذا الفيديو غير متاح بعد.');
   static const openLink = Tx('Open video link', 'فتح رابط الفيديو');
 
   static const projK = Tx('Projects', 'المشاريع');
   static const projT = Tx('My development journey', 'رحلتي في التطوير');
-  static const projP = Tx("Apps I've designed and built with Flutter, from news and e-commerce to fitness. Each card links to its code on GitHub.", 'تطبيقات بنيتها أثناء تعلم Flutter والتدرب عليه. كل بطاقة ترتبط بالكود على GitHub.');
+  static const projP = Tx("Apps I've built while learning and practising Flutter. Each card links to its code on GitHub.", 'تطبيقات بنيتها أثناء تعلم Flutter والتدرب عليه. كل بطاقة ترتبط بالكود على GitHub.');
   static const myRole = Tx('My role:', 'دوري:');
   static const viewProject = Tx('View project', 'عرض المشروع');
 
@@ -435,7 +413,7 @@ class S {
   static const xpT = Tx('Training & experience', 'التدريب والخبرة');
 
   static const ghT = Tx('Building, learning & coding', 'أبني، أتعلم، وأبرمج');
-  static const ghP = Tx('Public repositories on my GitHub: news, e-commerce, food ordering, fitness and more.', 'المستودعات العامة على حسابي في GitHub، من تطبيقات Flutter إلى مشاريع برمجية بلغة C++.');
+  static const ghP = Tx('Public repositories on my GitHub, from Flutter apps to C++ programming projects.', 'المستودعات العامة على حسابي في GitHub، من تطبيقات Flutter إلى مشاريع برمجية بلغة C++.');
   static const ghBtn = Tx('View GitHub profile', 'زيارة حسابي على GitHub');
 
   static const contactK = Tx('Contact', 'تواصل');
