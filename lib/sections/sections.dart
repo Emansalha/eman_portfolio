@@ -9,6 +9,8 @@ import '../widgets/media.dart';
 
 // ====================================================================== about
 
+/// Compact "bento" about: a short statement, three live numbers and four
+/// milestones. No long timeline, nothing repeated from the Experience section.
 class AboutSection extends StatelessWidget {
   const AboutSection({super.key});
 
@@ -17,98 +19,149 @@ class AboutSection extends StatelessWidget {
     final narrow = Bp.narrow(context);
     final phone = Bp.phone(context);
 
-    final bio = Reveal(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        for (final p in S.bio)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 14),
-            child: Text(context.tx(p), style: const TextStyle(fontSize: 17, color: C.muted, height: 1.65)),
+    final intro = Reveal(
+      child: HoverCard(
+        padding: EdgeInsets.all(phone ? 22 : 32),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          ShaderMask(
+            blendMode: BlendMode.srcIn,
+            shaderCallback: (r) => const LinearGradient(colors: [Colors.white, C.beigeLight]).createShader(r),
+            child: Text(context.tx(S.aboutLead),
+                style: TextStyle(fontSize: phone ? 21 : 25, fontWeight: FontWeight.w700, height: 1.4, color: Colors.white)),
           ),
-        const SizedBox(height: 12),
-        Grid(
-          cols: phone ? 1 : 2,
-          gap: 12,
-          children: [
+          const SizedBox(height: 14),
+          Text(context.tx(S.aboutBody), style: const TextStyle(fontSize: 16.5, color: C.muted, height: 1.7)),
+          const SizedBox(height: 22),
+          Wrap(spacing: 8, runSpacing: 8, children: [
             for (final h in S.highlights)
               Container(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                 decoration: BoxDecoration(
                   color: C.a(C.beige, .08),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: C.a(C.beige, .16)),
+                  borderRadius: BorderRadius.circular(99),
+                  border: Border.all(color: C.a(C.beige, .22)),
                 ),
-                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Icon(Icons.check_rounded, color: C.beige, size: 19),
-                  const SizedBox(width: 10),
-                  Expanded(child: Text(context.tx(h), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15, color: Color(0xFFEFE6DA)))),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const Icon(Icons.check_rounded, color: C.beige, size: 15),
+                  const SizedBox(width: 6),
+                  Text(context.tx(h), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5, color: Color(0xFFEFE6DA))),
                 ]),
               ),
-          ],
-        ),
-      ]),
+          ]),
+        ]),
+      ),
     );
 
-    final timeline = Reveal(
-      delay: const Duration(milliseconds: 120),
-      child: Column(children: [
+    final stats = [
+      (repos.length, S.statRepos, Icons.data_object),
+      (satrShots.where((s) => s.image.isNotEmpty).length, S.statScreens, Icons.phone_iphone_rounded),
+      (demoVideos.length, S.statDemos, Icons.play_circle_outline),
+    ];
+    Widget statTile(int i) => Reveal(
+          delay: Duration(milliseconds: 100 * i),
+          child: HoverCard(
+            radius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+            child: Row(children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(color: C.a(C.beige, .12), borderRadius: BorderRadius.circular(14)),
+                child: Icon(stats[i].$3, color: C.beigeLight, size: 22),
+              ),
+              const SizedBox(width: 14),
+              CountUp(stats[i].$1),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(context.tx(stats[i].$2),
+                    maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 14.5, height: 1.3)),
+              ),
+            ]),
+          ),
+        );
+    final statCol = Column(children: [
+      for (var i = 0; i < stats.length; i++) ...[if (i > 0) const SizedBox(height: 14), statTile(i)],
+    ]);
+
+    const icons = [Icons.school_outlined, Icons.rocket_launch_outlined, Icons.groups_outlined, Icons.auto_awesome_outlined];
+    final milestones = LayoutBuilder(builder: (context, box) {
+      final cols = box.maxWidth < 520 ? 1 : (box.maxWidth < 900 ? 2 : 4);
+      const gap = 14.0;
+      final w = ((box.maxWidth - gap * (cols - 1)) / cols).floorToDouble();
+      return Wrap(spacing: gap, runSpacing: gap, children: [
         for (var i = 0; i < journey.length; i++)
-          Padding(
-            padding: EdgeInsets.only(bottom: i < journey.length - 1 ? 26 : 0),
-            child: IntrinsicHeight(
-              child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Column(children: [
+          SizedBox(
+            width: w,
+            child: Reveal(
+              delay: Duration(milliseconds: 90 * i),
+              child: HoverCard(
+                radius: 20,
+                highlight: i == journey.length - 1,
+                padding: const EdgeInsets.all(18),
+                child: Row(children: [
                   Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
+                    width: 42,
+                    height: 42,
                     decoration: BoxDecoration(
-                      color: i == journey.length - 1 ? C.beige : C.surface2,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: C.a(C.beige, .4)),
+                      gradient: i == journey.length - 1 ? C.beigeGradient : null,
+                      color: i == journey.length - 1 ? null : C.a(C.beige, .10),
+                      borderRadius: BorderRadius.circular(13),
                     ),
-                    child: Text('${i + 1}',
-                        style: TextStyle(fontWeight: FontWeight.w800, color: i == journey.length - 1 ? C.onBeige : C.beigeLight)),
+                    child: Icon(icons[i % icons.length], size: 21, color: i == journey.length - 1 ? C.onBeige : C.beigeLight),
                   ),
-                  if (i < journey.length - 1)
-                    Expanded(
-                      child: Container(
-                        width: 2,
-                        decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [C.beige, C.line])),
-                      ),
-                    ),
-                ]),
-                const SizedBox(width: 18),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 2),
+                  const SizedBox(width: 14),
+                  Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(context.tx(journey[i].title), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
-                      const SizedBox(height: 2),
-                      Text(context.tx(journey[i].meta), style: const TextStyle(color: C.beigeLight, fontWeight: FontWeight.w600, fontSize: 14)),
-                      const SizedBox(height: 6),
-                      Text(context.tx(journey[i].text), style: const TextStyle(color: C.muted, fontSize: 15.5, height: 1.55)),
+                      Text(context.tx(journey[i].title),
+                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Colors.white)),
+                      const SizedBox(height: 3),
+                      Text(context.tx(journey[i].meta),
+                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: C.beigeLight, fontWeight: FontWeight.w500, fontSize: 13)),
                     ]),
                   ),
-                ),
-              ]),
+                  Text('0${i + 1}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: C.a(C.beige, .28))),
+                ]),
+              ),
             ),
           ),
-      ]),
-    );
+      ]);
+    });
 
     return Band(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SectionHead(kicker: context.tx(S.aboutK), title: context.tx(S.aboutT)),
         narrow
-            ? Column(children: [bio, const SizedBox(height: 40), timeline])
+            ? Column(children: [intro, const SizedBox(height: 14), statCol])
             : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Expanded(child: bio),
-                const SizedBox(width: 64),
-                Expanded(child: timeline),
+                Expanded(flex: 13, child: intro),
+                const SizedBox(width: 18),
+                Expanded(flex: 7, child: statCol),
               ]),
+        const SizedBox(height: 18),
+        milestones,
       ]),
     );
   }
+}
+
+/// A number that counts up the first time it is built.
+class CountUp extends StatelessWidget {
+  const CountUp(this.value, {super.key});
+  final int value;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: value.toDouble()),
+        duration: const Duration(milliseconds: 1600),
+        curve: Curves.easeOutCubic,
+        builder: (_, v, __) => ShaderMask(
+          blendMode: BlendMode.srcIn,
+          shaderCallback: (r) => C.beigeGradient.createShader(r),
+          child: Text('${v.round()}', style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, height: 1, color: Colors.white)),
+        ),
+      );
 }
 
 // ====================================================================== SATR
@@ -228,7 +281,7 @@ class _SatrSectionState extends State<SatrSection> {
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(children: [
-            for (final c in ['all', ...shotCategories.keys])
+            for (final c in ['all', ...shotCategories.keys.where((k) => satrShots.any((s) => s.category == k))])
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 8),
                 child: ChoiceChip(
@@ -247,23 +300,19 @@ class _SatrSectionState extends State<SatrSection> {
           ]),
         ),
         const SizedBox(height: 22),
-        LayoutBuilder(builder: (context, box) {
-          final cols = box.maxWidth < 640 ? 2 : (box.maxWidth < 960 ? 3 : 6);
-          final gap = box.maxWidth < 640 ? 12.0 : 16.0;
-          final tileW = ((box.maxWidth - gap * (cols - 1)) / cols).floorToDouble();
-          return Wrap(
-            spacing: gap,
-            runSpacing: gap,
+        Builder(builder: (context) {
+          final w = phone ? 168.0 : 196.0;
+          return HCarousel(
+            key: ValueKey(_cat),
+            itemWidth: w,
+            height: w * 19 / 9 + 74,
             children: [
               for (final s in shots)
-                SizedBox(
-                  width: tileW,
-                  child: _ShotTile(
-                    shot: s,
-                    onTap: s.video.isNotEmpty
-                        ? () => showVideo(context, asset: s.video, title: context.tx(s.caption))
-                        : (s.image.isNotEmpty ? () => showImages(context, viewable, viewable.indexOf(s)) : null),
-                  ),
+                _ShotTile(
+                  shot: s,
+                  onTap: s.video.isNotEmpty
+                      ? () => showVideo(context, asset: s.video, title: context.tx(s.caption))
+                      : (s.image.isNotEmpty ? () => showImages(context, viewable, viewable.indexOf(s)) : null),
                 ),
             ],
           );
@@ -349,7 +398,7 @@ class _ShotTileState extends State<_ShotTile> {
             ),
           ),
           const SizedBox(height: 10),
-          Text(context.tx(s.caption), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+          Text(context.tx(s.caption), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
         ]),
       ),
     );
@@ -433,21 +482,13 @@ class DemosSection extends StatelessWidget {
     return Band(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SectionHead(kicker: context.tx(S.demosK), title: context.tx(S.demosT), lead: context.tx(S.demosP)),
-        LayoutBuilder(builder: (context, box) {
-          final cols = box.maxWidth < 560 ? 1 : (box.maxWidth < 900 ? 2 : 3);
-          const gap = 40.0;
-          final itemW = ((box.maxWidth - gap * (cols - 1)) / cols).clamp(0.0, 290.0).toDouble();
-          return SizedBox(
-            width: double.infinity,
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: gap,
-              runSpacing: 56,
-              children: [
-                for (var i = 0; i < demoVideos.length; i++)
-                  SizedBox(width: itemW, child: Reveal(delay: Duration(milliseconds: 90 * i), child: _VideoPhone(v: demoVideos[i]))),
-              ],
-            ),
+        Builder(builder: (context) {
+          final w = Bp.phone(context) ? 230.0 : 260.0;
+          return HCarousel(
+            itemWidth: w,
+            gap: 28,
+            height: w * 19 / 9 + 120,
+            children: [for (final v in demoVideos) _VideoPhone(v: v)],
           );
         }),
       ]),
@@ -474,10 +515,10 @@ class _VideoPhone extends StatelessWidget {
         ),
         PhoneVideo(asset: v.video, poster: v.poster, link: v.link, title: context.tx(v.title)),
       ]),
-      const SizedBox(height: 22),
-      Text(context.tx(v.title), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
+      const SizedBox(height: 18),
+      Text(context.tx(v.title), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
       const SizedBox(height: 4),
-      Text(context.tx(v.description), textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontSize: 14.5)),
+      Text(context.tx(v.description), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 14.5)),
     ]);
   }
 }

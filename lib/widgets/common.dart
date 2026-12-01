@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -355,5 +356,103 @@ class Grid extends StatelessWidget {
       rows.add(IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: cells)));
     }
     return Column(children: rows);
+  }
+}
+
+/// Horizontal swipe row with arrow buttons (on wider screens) and soft fading edges.
+/// Mouse drag works too, so it feels natural on desktop and phone.
+class HCarousel extends StatefulWidget {
+  const HCarousel({super.key, required this.height, required this.itemWidth, required this.children, this.gap = 18});
+  final double height;
+  final double itemWidth;
+  final double gap;
+  final List<Widget> children;
+
+  @override
+  State<HCarousel> createState() => _HCarouselState();
+}
+
+class _HCarouselState extends State<HCarousel> {
+  final _sc = ScrollController();
+  bool _start = true, _end = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _sc.addListener(_update);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _update());
+  }
+
+  void _update() {
+    if (!_sc.hasClients || !_sc.position.hasContentDimensions) return;
+    final p = _sc.position;
+    final s = p.pixels <= p.minScrollExtent + 4, e = p.pixels >= p.maxScrollExtent - 4;
+    if (s != _start || e != _end) setState(() => (_start, _end) = (s, e));
+  }
+
+  void _step(int dir) {
+    if (!_sc.hasClients) return;
+    final p = _sc.position;
+    final by = (widget.itemWidth + widget.gap) * (p.viewportDimension ~/ (widget.itemWidth + widget.gap)).clamp(1, 6);
+    _sc.animateTo((p.pixels + dir * by).clamp(p.minScrollExtent, p.maxScrollExtent),
+        duration: const Duration(milliseconds: 550), curve: Curves.easeOutCubic);
+  }
+
+  @override
+  void dispose() {
+    _sc.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final phone = Bp.phone(context);
+    final list = ScrollConfiguration(
+      behavior: ScrollConfiguration.of(context).copyWith(
+        dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse, PointerDeviceKind.trackpad, PointerDeviceKind.stylus},
+        scrollbars: false,
+      ),
+      child: ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (r) => LinearGradient(
+          colors: [_start ? Colors.black : Colors.transparent, Colors.black, Colors.black, _end ? Colors.black : Colors.transparent],
+          stops: const [0, .05, .95, 1],
+        ).createShader(r),
+        child: SizedBox(
+          height: widget.height,
+          child: ListView.separated(
+            controller: _sc,
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.only(top: 12, bottom: 8),
+            physics: const BouncingScrollPhysics(),
+            itemCount: widget.children.length,
+            separatorBuilder: (_, __) => SizedBox(width: widget.gap),
+            itemBuilder: (_, i) => SizedBox(width: widget.itemWidth, child: widget.children[i]),
+          ),
+        ),
+      ),
+    );
+    final ltr = Directionality.of(context) == TextDirection.ltr;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      list,
+      const SizedBox(height: 14),
+      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        if (!phone) ...[
+          Opacity(
+            opacity: _start ? .35 : 1,
+            child: IconSquare(onTap: () => _step(-1), child: Icon(ltr ? Icons.arrow_back : Icons.arrow_forward, color: Colors.white, size: 20)),
+          ),
+          const SizedBox(width: 12),
+        ],
+        Text(phone ? '← swipe →' : '', style: const TextStyle(color: C.muted, fontSize: 13, letterSpacing: 1)),
+        if (!phone) ...[
+          const SizedBox(width: 12),
+          Opacity(
+            opacity: _end ? .35 : 1,
+            child: IconSquare(onTap: () => _step(1), child: Icon(ltr ? Icons.arrow_forward : Icons.arrow_back, color: Colors.white, size: 20)),
+          ),
+        ],
+      ]),
+    ]);
   }
 }
