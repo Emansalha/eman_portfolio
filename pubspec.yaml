@@ -25,6 +25,14 @@ flutter:
   assets:
     - assets/images/
     - assets/satr/
-    - assets/videos/
+    # Only the light web versions of the demo videos (originals stay out of the site).
+    - assets/videos/demo1_web.mp4
+    - assets/videos/demo1_web.jpg
+    - assets/videos/demo2_web.mp4
+    - assets/videos/demo2_web.jpg
+    - assets/videos/demo3_web.mp4
+    - assets/videos/demo3_web.jpg
+    - assets/videos/demo4_web.mp4
+    - assets/videos/demo4_web.jpg
     - assets/projects/
     - assets/cv/
