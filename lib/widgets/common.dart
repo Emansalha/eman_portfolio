@@ -387,7 +387,12 @@ class _HCarouselState extends State<HCarousel> {
     if (!_sc.hasClients || !_sc.position.hasContentDimensions) return;
     final p = _sc.position;
     final s = p.pixels <= p.minScrollExtent + 4, e = p.pixels >= p.maxScrollExtent - 4;
-    if (s != _start || e != _end) setState(() => (_start, _end) = (s, e));
+    if (s != _start || e != _end) {
+      setState(() {
+        _start = s;
+        _end = e;
+      });
+    }
   }
 
   void _step(int dir) {
