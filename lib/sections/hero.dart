@@ -509,10 +509,10 @@ class _Stage extends StatelessWidget {
               ),
             // glass name card (bottom of the portrait, clear of the phone)
             PositionedDirectional(
-              start: portraitStart + pw * .22,
-              end: endGap + pw * .06,
+              start: portraitStart + pw * (compact ? .05 : .22),
+              end: endGap + pw * (compact ? .03 : .06),
               bottom: h * .06 + 4 * bob,
-              child: const _NameCard(),
+              child: _NameCard(compact: compact),
             ),
             // floating phone with a personal mini-app
             PositionedDirectional(
@@ -767,7 +767,8 @@ class _OrbitPainter extends CustomPainter {
 
 /// Frosted-glass card with name, title and an availability dot.
 class _NameCard extends StatelessWidget {
-  const _NameCard();
+  const _NameCard({this.compact = false});
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -776,7 +777,7 @@ class _NameCard extends StatelessWidget {
       child: BackdropFilter(
         filter: ui.ImageFilter.blur(sigmaX: 14, sigmaY: 14),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 18, vertical: compact ? 10 : 14),
           decoration: BoxDecoration(
             color: C.a(const Color(0xFF14110E), .55),
             borderRadius: BorderRadius.circular(20),
@@ -787,17 +788,17 @@ class _NameCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                 Text(context.tx(Profile.name),
                     maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17, color: Colors.white)),
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: compact ? 15 : 17, color: Colors.white)),
                 const SizedBox(height: 2),
-                Text('Computer Engineer · Gaza',
+                Text(compact ? 'Flutter Developer' : 'Computer Engineer · Gaza',
                     maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13, color: C.a(C.beigeLight, .9))),
+                    style: TextStyle(fontSize: compact ? 11.5 : 13, color: C.a(C.beigeLight, .9))),
               ]),
             ),
-            const SizedBox(width: 10),
+            SizedBox(width: compact ? 6 : 10),
             Container(
-              width: 38,
-              height: 38,
+              width: compact ? 30 : 38,
+              height: compact ? 30 : 38,
               decoration: const BoxDecoration(shape: BoxShape.circle, gradient: C.beigeGradient),
               child: const Icon(Icons.north_east_rounded, size: 18, color: C.onBeige),
             ),
