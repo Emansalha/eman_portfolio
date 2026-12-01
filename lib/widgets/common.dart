@@ -345,6 +345,13 @@ class Grid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // One column: plain stacking. Equal-height rows (IntrinsicHeight) misjudge
+    // wrapped chips on phones and cut the card off (yellow overflow stripes).
+    if (cols <= 1) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(height: gap), children[i]],
+      ]);
+    }
     final rows = <Widget>[];
     for (var i = 0; i < children.length; i += cols) {
       final cells = <Widget>[];
