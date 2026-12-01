@@ -61,32 +61,31 @@ class DemoVideo {
 
 const List<DemoVideo> demoVideos = [
   DemoVideo(
-    title: Tx('App demo 1', 'عرض التطبيق 1'),
-    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
+    title: Tx('Fitness app', 'تطبيق لياقة'),
+    description: Tx('Onboarding screens of a fitness and training app.', 'شاشات الترحيب في تطبيق للياقة والتمارين.'),
     video: 'assets/videos/demo1.mp4',
+    poster: 'assets/videos/demo1.jpg',
     link: 'https://drive.google.com/file/d/1unrTisqzIf59UcNCKq56lCAWI_8CNljT/view',
   ),
   DemoVideo(
-    title: Tx('App demo 2', 'عرض التطبيق 2'),
-    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
+    title: Tx('Qarmasha', 'قرمشة'),
+    description: Tx('Food ordering app: animated splash and menus.', 'تطبيق طلب طعام: شاشة بداية متحركة وقوائم.'),
     video: 'assets/videos/demo2.mp4',
+    poster: 'assets/videos/demo2.jpg',
     link: 'https://drive.google.com/file/d/1hF_X3qkZwGwO6bdMgHR95fihzwggocbp/view',
   ),
   DemoVideo(
-    title: Tx('App demo 3', 'عرض التطبيق 3'),
-    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
+    title: Tx('Souqna Sneakers', 'سوقنا سنيكرز'),
+    description: Tx('Sneaker store: browsing, product details and cart.', 'متجر أحذية: تصفح المنتجات وتفاصيلها والسلة.'),
     video: 'assets/videos/demo3.mp4',
+    poster: 'assets/videos/demo3.jpg',
     link: 'https://drive.google.com/file/d/14uv71uET1N6ZTvrcNhCyrw8plXDVqIA1/view',
   ),
   DemoVideo(
-    title: Tx('App demo 4', 'عرض التطبيق 4'),
-    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
+    title: Tx('Gaza Now', 'غزة الآن'),
+    description: Tx('News app: live news, radio and journalist channel.', 'تطبيق أخبار: أخبار مباشرة وراديو وقناة للصحفيين.'),
     video: 'assets/videos/demo4.mp4',
-    link: 'https://drive.google.com/file/d/14uv71uET1N6ZTvrcNhCyrw8plXDVqIA1/view',
-  ),  DemoVideo(
-    title: Tx('App demo 5', 'عرض التطبيق 5'),
-    description: Tx('Screen recording of the app running.', 'تسجيل شاشة للتطبيق أثناء التشغيل.'),
-    video: 'assets/videos/demo5.mp4',
+    poster: 'assets/videos/demo4.jpg',
     link: 'https://drive.google.com/file/d/14uv71uET1N6ZTvrcNhCyrw8plXDVqIA1/view',
   ),
 ];
