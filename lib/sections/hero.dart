@@ -1,8 +1,8 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../app_state.dart';
 import '../content.dart';
@@ -25,7 +25,7 @@ class Header extends StatelessWidget {
     return Container(
       height: 68,
       decoration: BoxDecoration(
-        color: C.a(C.bg, .66),
+        color: C.a(C.bg, .92),
         border: Border(bottom: BorderSide(color: C.a(C.beige, .14))),
       ),
       padding: EdgeInsets.symmetric(horizontal: g),
@@ -177,6 +177,7 @@ class _HeroText extends StatelessWidget {
     final titleStyle = TextStyle(fontSize: big, fontWeight: FontWeight.w800, height: 1.06, letterSpacing: -1, color: Colors.white);
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
       Text(context.tx(S.hi1), style: titleStyle),
       AnimatedBuilder(
         animation: loop,
@@ -220,17 +221,96 @@ class _HeroText extends StatelessWidget {
         if (onCv != null) LineButton(label: context.tx(S.downloadCv), icon: Icons.download_rounded, light: true, onTap: onCv!),
       ]),
       const SizedBox(height: 26),
-      Wrap(spacing: 10, runSpacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        IconSquare(onTap: () => openUrl(Profile.linkedin), tooltip: 'LinkedIn', child: const _Mono('in')),
-        IconSquare(onTap: () => openUrl(Profile.github), tooltip: 'GitHub', child: const Icon(Icons.code, color: Colors.white, size: 20)),
-        const SizedBox(width: 4),
-        Row(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.location_on_outlined, size: 18, color: Color(0xFFB9B1A6)),
-          const SizedBox(width: 6),
-          Text(context.tx(S.location), style: const TextStyle(color: Color(0xFFB9B1A6), fontSize: 15)),
-        ]),
-      ]),
+      Wrap(
+        spacing: 12,
+        runSpacing: 12,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          _SocialBox(
+            label: 'GitHub',
+            icon: const Icon(Icons.code, color: Colors.white, size: 18),
+            onTap: () => openUrl(Profile.github),
+          ),
+          _SocialBox(
+            label: 'LinkedIn',
+            icon: const _Mono('in'),
+            onTap: () => openUrl(Profile.linkedin),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              color: C.a(C.surface, .6),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: C.a(C.line, 1.0)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.location_on_outlined, size: 16, color: C.beige),
+                const SizedBox(width: 6),
+                Text(
+                  context.tx(S.location),
+                  style: const TextStyle(color: Color(0xFFCFC7BC), fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     ]);
+  }
+}
+
+class _SocialBox extends StatefulWidget {
+  const _SocialBox({required this.label, required this.icon, required this.onTap});
+  final String label;
+  final Widget icon;
+  final VoidCallback onTap;
+
+  @override
+  State<_SocialBox> createState() => _SocialBoxState();
+}
+
+class _SocialBoxState extends State<_SocialBox> {
+  bool _h = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _h = true),
+      onExit: (_) => setState(() => _h = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+          decoration: BoxDecoration(
+            color: C.a(C.surface, .6),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: _h ? C.beige : C.a(C.line, 1.0), width: 1.5),
+            boxShadow: _h
+                ? [BoxShadow(color: C.a(C.beige, .2), blurRadius: 16, offset: const Offset(0, 4))]
+                : [],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              widget.icon,
+              const SizedBox(width: 8),
+              Text(
+                widget.label,
+                style: TextStyle(
+                  color: _h ? C.beigeLight : Colors.white,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14.5,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -243,8 +323,7 @@ class _Mono extends StatelessWidget {
       Text(t, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 17, height: 1));
 }
 
-/// Arch portrait with a floating phone showing a personal mini-app,
-/// rotating beige orbits, soft glow, particles and a glass name card.
+/// Portrait with rotating beige orbit, drifting frame, floating phone and code tags.
 class _Stage extends StatelessWidget {
   const _Stage({required this.loop, required this.compact});
   final Animation<double> loop;
@@ -255,73 +334,59 @@ class _Stage extends StatelessWidget {
     return LayoutBuilder(builder: (context, box) {
       final w = box.maxWidth;
       final h = box.maxHeight;
-      final pw = math.min(w * .64, 400.0); // portrait width
-      final phoneW = math.min(w * .34, 200.0); // phone width
-      final endGap = w * .02;
-      final portraitStart = w - endGap - pw; // distance from the start edge
-      final ring = pw * 1.2;
+      final pw = math.min(w * (compact ? .72 : .78), 430.0);
       const arch = BorderRadius.only(
-        topLeft: Radius.circular(220),
-        topRight: Radius.circular(220),
-        bottomLeft: Radius.circular(32),
-        bottomRight: Radius.circular(32),
+        topLeft: Radius.circular(200),
+        topRight: Radius.circular(200),
+        bottomLeft: Radius.circular(28),
+        bottomRight: Radius.circular(28),
       );
       return AnimatedBuilder(
         animation: loop,
-        child: PhoneFrame(radius: 30, child: _ProfileScreen(loop: loop)),
-        builder: (context, phone) {
+        builder: (context, _) {
           final v = loop.value;
           final drift = math.sin(v * math.pi * 2 * 1.5);
           final bob = math.sin(v * math.pi * 2 * 2);
-          final ringStart = portraitStart + (pw - ring) / 2;
           return Stack(clipBehavior: Clip.none, children: [
             // breathing glow
             PositionedDirectional(
-              start: ringStart,
-              top: h * .06,
+              end: w * .08,
+              top: h * .16,
               child: Transform.scale(
-                scale: 1 + .07 * drift,
+                scale: 1 + .06 * drift,
                 child: Container(
-                  width: ring,
-                  height: ring,
+                  width: w * .62,
+                  height: w * .62,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: RadialGradient(colors: [C.a(C.beige, .24), Colors.transparent]),
+                    gradient: RadialGradient(colors: [C.a(C.beige, .22), Colors.transparent]),
                   ),
                 ),
               ),
             ),
-            // two counter-rotating orbits
+            // rotating orbit
             PositionedDirectional(
-              start: ringStart,
-              top: 0,
+              end: -w * .03,
+              top: -h * .03,
               child: Transform.rotate(
                 angle: v * math.pi * 2,
-                child: CustomPaint(size: Size.square(ring), painter: _OrbitPainter(dots: 1)),
+                child: CustomPaint(size: Size.square(w * .62), painter: _OrbitPainter()),
               ),
             ),
+            // drifting outline frame
             PositionedDirectional(
-              start: ringStart + ring * .07,
-              top: ring * .07,
-              child: Transform.rotate(
-                angle: -v * math.pi * 2 * 1.4,
-                child: CustomPaint(size: Size.square(ring * .86), painter: _OrbitPainter(dots: 2, dashed: true)),
-              ),
-            ),
-            // drifting outline arch
-            PositionedDirectional(
-              start: portraitStart + 14 + 6 * drift,
+              end: w * .01 - 8 * drift,
+              top: 10 * drift,
+              bottom: h * .04 - 10 * drift,
               width: pw,
-              top: 14 - 6 * drift,
-              bottom: h * .02 - 10 - 6 * drift,
-              child: Container(decoration: BoxDecoration(borderRadius: arch, border: Border.all(color: C.a(C.beige, .5), width: 1.5))),
+              child: Container(decoration: BoxDecoration(borderRadius: arch, border: Border.all(color: C.a(C.beige, .55), width: 1.5))),
             ),
             // portrait
             PositionedDirectional(
-              start: portraitStart,
+              end: w * .06,
+              top: h * .04,
+              bottom: 0,
               width: pw,
-              top: h * .02,
-              bottom: h * .02,
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: arch,
@@ -345,62 +410,13 @@ class _Stage extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          stops: const [.5, 1],
-                          colors: [Colors.transparent, C.a(C.bg, .75)],
+                          stops: const [.6, 1],
+                          colors: [Colors.transparent, C.a(C.bg, .55)],
                         ),
                       ),
                     ),
                   ]),
                 ),
-              ),
-            ),
-            // floating beige particles
-            for (final p in const [
-              [.40, .10, 6.0, 0.0],
-              [.95, .24, 5.0, 1.3],
-              [.97, .66, 8.0, 2.1],
-              [.02, .20, 5.0, 3.0],
-              [.30, .92, 6.0, 4.2],
-            ])
-              PositionedDirectional(
-                start: w * p[0] - p[2] / 2,
-                top: h * p[1] + 10 * math.sin(v * math.pi * 2 * 2 + p[3]),
-                child: Container(
-                  width: p[2],
-                  height: p[2],
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: C.beigeLight,
-                    boxShadow: [BoxShadow(color: C.a(C.beige, .8), blurRadius: 12)],
-                  ),
-                ),
-              ),
-            // glass name card (bottom of the portrait, clear of the phone)
-            PositionedDirectional(
-              start: portraitStart + pw * .22,
-              end: endGap + pw * .06,
-              bottom: h * .06 + 4 * bob,
-              child: const _NameCard(),
-            ),
-            // floating phone with a personal mini-app
-            PositionedDirectional(
-              start: 0,
-              bottom: h * .02 + 10 * bob,
-              width: phoneW,
-              child: Transform.rotate(
-                angle: (context.isAr ? 6 : -6) * math.pi / 180,
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(30),
-                      boxShadow: [
-                        BoxShadow(color: C.a(Colors.black, .6), blurRadius: 50, offset: const Offset(0, 30)),
-                        BoxShadow(color: C.a(C.beige, .18), blurRadius: 40, spreadRadius: -6),
-                      ],
-                    ),
-                    child: phone,
-                  ),
-                ]),
               ),
             ),
           ]);
@@ -410,270 +426,20 @@ class _Stage extends StatelessWidget {
   }
 }
 
-/// A mini "portfolio app" drawn inside the hero phone: profile, skills,
-/// projects (the highlighted one cycles) and a bottom bar.
-/// Built at a fixed 300×633 design size and scaled to fit the phone.
-class _ProfileScreen extends StatelessWidget {
-  const _ProfileScreen({required this.loop});
-  final Animation<double> loop;
-
-  @override
-  Widget build(BuildContext context) {
-    const ink = Color(0xFFF3EEE7);
-    const card = Color(0xFF181614);
-    const skills = ['Flutter', 'Dart', 'Firebase', 'Git'];
-    return Container(
-      color: const Color(0xFF0E0D0C),
-      child: FittedBox(
-        fit: BoxFit.cover,
-        alignment: Alignment.topCenter,
-        child: SizedBox(
-          width: 300,
-          height: 633,
-          child: AnimatedBuilder(
-            animation: loop,
-            builder: (context, _) {
-              final shown = math.min(3, projects.length);
-              final active = shown == 0 ? 0 : (loop.value * 14 / 2.2).floor() % shown;
-              return Padding(
-                padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  // status bar
-                  Row(children: [
-                    const Text('9:41', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ink)),
-                    const Spacer(),
-                    for (final wdt in [14.0, 12.0, 20.0])
-                      Container(
-                        margin: const EdgeInsets.only(left: 5),
-                        width: wdt,
-                        height: 8,
-                        decoration: BoxDecoration(color: C.a(ink, .8), borderRadius: BorderRadius.circular(3)),
-                      ),
-                  ]),
-                  const SizedBox(height: 26),
-                  // profile header
-                  Row(children: [
-                    Container(
-                      width: 56,
-                      height: 56,
-                      padding: const EdgeInsets.all(2.5),
-                      decoration: const BoxDecoration(shape: BoxShape.circle, gradient: C.beigeGradient),
-                      child: ClipOval(
-                        child: AssetOr(
-                          Profile.avatar,
-                          alignment: const Alignment(0, -.3),
-                          fallback: Container(color: C.surface2, alignment: Alignment.center, child: const Text('ES', style: TextStyle(color: C.beige, fontWeight: FontWeight.w800))),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    const Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('Eman Salha', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: ink)),
-                        SizedBox(height: 2),
-                        Text('Computer Engineer', style: TextStyle(fontSize: 12.5, color: C.beigeLight)),
-                      ]),
-                    ),
-                    Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: C.a(C.beige, .5))),
-                      child: const Icon(Icons.notifications_none_rounded, size: 18, color: C.beigeLight),
-                    ),
-                  ]),
-                  const SizedBox(height: 22),
-                  // highlight card
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color(0xFFE8D5BC), Color(0xFFC9A57E), Color(0xFF8C6A4A)],
-                      ),
-                    ),
-                    child: Row(children: [
-                      const Expanded(
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text('Mobile apps', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: C.onBeige)),
-                          SizedBox(height: 4),
-                          Text('Ideas into\nelegant apps', style: TextStyle(fontSize: 19, height: 1.15, fontWeight: FontWeight.w800, color: C.onBeige)),
-                        ]),
-                      ),
-                      Transform.rotate(
-                        angle: loop.value * math.pi * 2,
-                        child: const Icon(Icons.auto_awesome, size: 34, color: C.onBeige),
-                      ),
-                    ]),
-                  ),
-                  const SizedBox(height: 20),
-                  const Text('Skills', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: ink)),
-                  const SizedBox(height: 10),
-                  Wrap(spacing: 7, runSpacing: 7, children: [
-                    for (final sk in skills)
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: C.a(C.beige, .12),
-                          borderRadius: BorderRadius.circular(99),
-                          border: Border.all(color: C.a(C.beige, .3)),
-                        ),
-                        child: Text(sk, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: C.beigeLight)),
-                      ),
-                  ]),
-                  const SizedBox(height: 20),
-                  Row(children: [
-                    const Text('Projects', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: ink)),
-                    const Spacer(),
-                    Text('${projects.length}', style: TextStyle(fontSize: 12, color: C.a(ink, .6))),
-                  ]),
-                  const SizedBox(height: 10),
-                  for (var i = 0; i < shown; i++)
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 450),
-                      curve: Curves.easeOut,
-                      margin: const EdgeInsets.only(bottom: 8),
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: i == active ? C.a(C.beige, .14) : card,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: i == active ? C.beige : const Color(0xFF26221E)),
-                      ),
-                      child: Row(children: [
-                        Container(
-                          width: 34,
-                          height: 34,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: i == active ? C.beige : const Color(0xFF26221E),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(projects[i].glyph,
-                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: i == active ? C.onBeige : C.beigeLight)),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Text(projects[i].name, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: ink)),
-                            Text(projects[i].tech.join(' · '), style: TextStyle(fontSize: 10.5, color: C.a(ink, .55))),
-                          ]),
-                        ),
-                        Icon(Icons.arrow_forward_ios_rounded, size: 12, color: i == active ? C.beige : C.a(ink, .35)),
-                      ]),
-                    ),
-                  const Spacer(),
-                  // bottom bar
-                  Container(
-                    height: 54,
-                    decoration: BoxDecoration(color: card, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFF26221E))),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                      for (final (idx, ic) in [Icons.home_rounded, Icons.grid_view_rounded, Icons.chat_bubble_outline_rounded, Icons.person_outline_rounded].indexed)
-                        Container(
-                          width: 40,
-                          height: 34,
-                          decoration: BoxDecoration(
-                            color: idx == 0 ? C.beige : Colors.transparent,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Icon(ic, size: 19, color: idx == 0 ? C.onBeige : C.a(ink, .6)),
-                        ),
-                    ]),
-                  ),
-                ]),
-              );
-            },
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _OrbitPainter extends CustomPainter {
-  _OrbitPainter({this.dots = 1, this.dashed = false});
-  final int dots;
-  final bool dashed;
-
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    final r = size.width / 2 - 4;
-    final c = rect.center;
-    if (dashed) {
-      final p = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
-        ..color = C.a(C.beige, .22);
-      const n = 72;
-      for (var i = 0; i < n; i += 2) {
-        canvas.drawArc(Rect.fromCircle(center: c, radius: r), i * 2 * math.pi / n, 2 * math.pi / n * .7, false, p);
-      }
-    } else {
-      final p = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6
-        ..shader = SweepGradient(colors: [Colors.transparent, C.a(C.beige, .75), Colors.transparent], stops: const [.45, .72, .92]).createShader(rect);
-      canvas.drawCircle(c, r, p);
-    }
-    final dot = Paint()..color = C.beigeLight;
-    final glow = Paint()
-      ..color = C.a(C.beige, .6)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
-    for (var i = 0; i < dots; i++) {
-      final a = math.pi * 2 * (.72 + i / dots);
-      final o = c + Offset(math.cos(a), math.sin(a)) * r;
-      canvas.drawCircle(o, 7, glow);
-      canvas.drawCircle(o, 3.5, dot);
-    }
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round
+      ..shader = SweepGradient(colors: [Colors.transparent, C.a(C.beige, .7), Colors.transparent], stops: const [.5, .72, .9]).createShader(rect);
+    canvas.drawCircle(rect.center, size.width / 2 - 2, p);
   }
 
   @override
-  bool shouldRepaint(covariant _OrbitPainter old) => old.dots != dots || old.dashed != dashed;
-}
-
-/// Frosted-glass card with name, title and an availability dot.
-class _NameCard extends StatelessWidget {
-  const _NameCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          decoration: BoxDecoration(
-            color: C.a(const Color(0xFF14110E), .55),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: C.a(C.beigeLight, .28)),
-          ),
-          child: Row(children: [
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                Text(context.tx(Profile.name),
-                    maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17, color: Colors.white)),
-                const SizedBox(height: 2),
-                Text('Computer Engineer · Gaza',
-                    maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13, color: C.a(C.beigeLight, .9))),
-              ]),
-            ),
-            const SizedBox(width: 10),
-            Container(
-              width: 38,
-              height: 38,
-              decoration: const BoxDecoration(shape: BoxShape.circle, gradient: C.beigeGradient),
-              child: const Icon(Icons.north_east_rounded, size: 18, color: C.onBeige),
-            ),
-          ]),
-        ),
-      ),
-    );
-  }
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 // ====================================================================== marquee

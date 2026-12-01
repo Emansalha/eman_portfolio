@@ -297,11 +297,16 @@ class IconSquare extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
-        hoverColor: C.a(C.beige, .10),
+        hoverColor: C.a(C.beige, .15),
+        splashColor: C.a(C.beige, .20),
         child: Container(
-          constraints: BoxConstraints(minWidth: size, minHeight: size),
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: C.a(Colors.white, .16))),
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            color: C.a(C.surface, .6),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: C.a(C.line, 1.0)),
+          ),
           alignment: Alignment.center,
           child: child,
         ),

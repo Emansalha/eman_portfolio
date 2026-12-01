@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
@@ -498,71 +496,3 @@ class _PulsePlayState extends State<PulsePlay> with SingleTickerProviderStateMix
     );
   }
 }
-
-/// Phone mockup that cross-fades through real app screenshots.
-class ScreensPhone extends StatefulWidget {
-  const ScreensPhone({super.key, required this.images, this.interval = const Duration(milliseconds: 3200), this.radius = 30, this.startAt = 0});
-  final List<String> images;
-  final Duration interval;
-  final double radius;
-  final int startAt;
-
-  @override
-  State<ScreensPhone> createState() => _ScreensPhoneState();
-}
-
-class _ScreensPhoneState extends State<ScreensPhone> {
-  late int _i = widget.images.isEmpty ? 0 : widget.startAt % widget.images.length;
-  Timer? _t;
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.images.length > 1) {
-      _t = Timer.periodic(widget.interval, (_) {
-        if (mounted) setState(() => _i = (_i + 1) % widget.images.length);
-      });
-    }
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    for (final p in widget.images) {
-      precacheImage(AssetImage(p), context).catchError((_) {});
-    }
-  }
-
-  @override
-  void dispose() {
-    _t?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return PhoneFrame(
-      radius: widget.radius,
-      child: widget.images.isEmpty
-          ? Container(color: C.cream)
-          : AnimatedSwitcher(
-              duration: const Duration(milliseconds: 700),
-              switchInCurve: Curves.easeOutCubic,
-              transitionBuilder: (child, a) => FadeTransition(
-                opacity: a,
-                child: ScaleTransition(scale: Tween(begin: 1.04, end: 1.0).animate(a), child: child),
-              ),
-              child: AssetOr(
-                widget.images[_i],
-                key: ValueKey(_i),
-                alignment: Alignment.topCenter,
-                fallback: Container(color: C.cream),
-              ),
-            ),
-    );
-  }
-}
-
-/// Screenshots used in the hero phone and the SATR showcase.
-List<String> showcaseImages({Set<String> skip = const {'splash', 'checkout'}}) =>
-    [for (final s in satrShots) if (s.image.isNotEmpty && !skip.contains(s.category)) s.image];

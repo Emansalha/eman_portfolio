@@ -1,0 +1,34 @@
+name: Page screenshots
+on:
+  push:
+    branches: [redesign]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter create . --platforms web --project-name eman_portfolio
+      - run: flutter pub get
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings | tee /tmp/analyze.txt || true
+      - name: Run the site in debug mode
+        run: |
+          nohup flutter run -d web-server --web-port 8080 --web-hostname 127.0.0.1 > /tmp/run.txt 2>&1 &
+          for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/ >/dev/null && break; sleep 5; done
+          sleep 20
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node tools/shoot.mjs /tmp/shots http://127.0.0.1:8080/
+      - name: Publish
+        if: always()
+        run: |
+          cp /tmp/run.txt /tmp/analyze.txt /tmp/shots/ 2>/dev/null || true
+          cd /tmp/shots && git init -q -b shots && git add . && git -c user.name=bot -c user.email=b@x commit -qm shots
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" shots
