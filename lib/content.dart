@@ -263,17 +263,10 @@ class Step3 {
 }
 
 const List<Step3> journey = [
-  Step3(Tx('Computer Engineering education', 'دراسة هندسة الحاسوب'),
-      Tx('B.Sc., Islamic University of Gaza · 2019–2024', 'بكالوريوس، الجامعة الإسلامية بغزة · 2019–2024'),
-      Tx('Programming, databases and software engineering fundamentals.', 'أساسيات البرمجة وقواعد البيانات وهندسة البرمجيات.')),
-  Step3(Tx('Ajyal mobile development training', 'تدريب أجيال لتطوير تطبيقات الموبايل'), Tx('Flutter · Dart', 'Flutter · Dart'),
-      Tx('Hands-on training in mobile application development and programming.', 'تدريب عملي في تطوير تطبيقات الموبايل والبرمجة.')),
-  Step3(Tx('Collaborative development: SATR', 'تطوير جماعي: مشروع سطر'), Tx('Team project', 'مشروع فريق'),
-      Tx('Building screens and features of a library and digital services app with a development team.',
-          'بناء شاشات وميزات لتطبيق مكتبة وخدمات رقمية ضمن فريق تطوير.')),
-  Step3(Tx('Continuing professional development', 'التطوير المهني المستمر'), Tx('Ongoing', 'مستمر'),
-      Tx('Personal Flutter projects on GitHub and deeper work on state management, APIs and app structure.',
-          'مشاريع Flutter شخصية على GitHub وتعمّق في إدارة الحالة والـ APIs وبنية التطبيقات.')),
+  Step3(Tx('Computer Engineering', 'هندسة الحاسوب'), Tx('B.Sc. · IUG · 2019–2024', 'بكالوريوس · الجامعة الإسلامية · 2019–2024'), Tx('', '')),
+  Step3(Tx('Flutter training', 'تدريب Flutter'), Tx('Ajyal program', 'برنامج أجيال'), Tx('', '')),
+  Step3(Tx('SATR team project', 'مشروع سطر'), Tx('Mobile app · team', 'تطبيق موبايل · فريق'), Tx('', '')),
+  Step3(Tx('Building & learning', 'أبني وأتعلم'), Tx('Ongoing', 'مستمر'), Tx('', '')),
 ];
 
 const List<Step3> experience = [
@@ -317,22 +310,24 @@ class S {
 
   static const aboutK = Tx('About', 'نبذة');
   static const aboutT = Tx('A little about me', 'لمحة عني');
-  static const bio = [
-    Tx('I studied Computer Engineering at the Islamic University of Gaza, where I built my foundation in programming, data structures, databases and software engineering.',
-        'درست هندسة الحاسوب في الجامعة الإسلامية بغزة، وبنيت فيها أساسي في البرمجة وهياكل البيانات وقواعد البيانات وهندسة البرمجيات.'),
-    Tx('Mobile development became my focus through the Ajyal training program. There I learned Flutter and Dart by building real screens and features, and I learned how a development team works: shared code, clear structure and steady communication.',
-        'أصبح تطوير تطبيقات الموبايل محور اهتمامي من خلال برنامج تدريب أجيال، حيث تعلمت Flutter وDart ببناء شاشات وميزات حقيقية، وتعلمت كيف يعمل فريق التطوير: كود مشترك، وبنية واضحة، وتواصل مستمر.'),
-    Tx('I enjoy turning a design into an interface that feels natural to use, and I keep learning with every project I build.',
-        'أستمتع بتحويل التصميم إلى واجهة سهلة وطبيعية الاستخدام، وأتعلم شيئاً جديداً مع كل مشروع أبنيه.'),
-  ];
+  static const aboutLead = Tx(
+    'A Computer Engineer who turns ideas into polished, easy-to-use Flutter apps.',
+    'مهندسة حاسوب أحوّل الأفكار إلى تطبيقات Flutter متقنة وسهلة الاستخدام.',
+  );
+  static const aboutBody = Tx(
+    'I studied Computer Engineering at the Islamic University of Gaza, then focused on mobile development through hands-on Flutter training and the SATR team project. I enjoy turning a design into an interface that feels natural, and I keep learning with every app I build.',
+    'درست هندسة الحاسوب في الجامعة الإسلامية بغزة، ثم تخصصت في تطوير تطبيقات الموبايل عبر تدريب عملي على Flutter ومشروع سطر الجماعي. أستمتع بتحويل التصميم إلى واجهة طبيعية الاستخدام، وأتعلم شيئاً جديداً مع كل تطبيق أبنيه.',
+  );
   static const highlights = [
     Tx('Computer Engineering graduate', 'خريجة هندسة حاسوب'),
-    Tx('Mobile app development training, Ajyal', 'تدريب تطوير تطبيقات الموبايل – أجيال'),
-    Tx('Collaborative software development', 'تطوير برمجيات ضمن فريق'),
+    Tx('Team development', 'تطوير ضمن فريق'),
     Tx('Problem solving', 'حل المشكلات'),
+    Tx('User-focused apps', 'تطبيقات تتمحور حول المستخدم'),
     Tx('Continuous learning', 'التعلم المستمر'),
-    Tx('User-focused applications', 'تطبيقات تتمحور حول المستخدم'),
   ];
+  static const statRepos = Tx('public repositories on GitHub', 'مستودعات عامة على GitHub');
+  static const statScreens = Tx('SATR screens in the gallery', 'شاشات من تطبيق سطر');
+  static const statDemos = Tx('screen-recorded app demos', 'عروض فيديو للتطبيقات');
 
   static const satrK = Tx('Featured case study', 'دراسة الحالة الرئيسية');
   static const satrT = Tx('SATR – Smart Library & Digital Services', 'سطر – مكتبة ذكية وخدمات رقمية');

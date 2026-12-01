@@ -102,8 +102,25 @@ class _PortfolioPageState extends State<PortfolioPage> {
       ),
       body: Column(children: [
         Header(links: _links, onNav: _go, onMenu: () => _scaffold.currentState?.openEndDrawer()),
+        // Reading progress: a thin beige line that fills as the page scrolls.
+        AnimatedBuilder(
+          animation: _scroll,
+          builder: (_, __) {
+            final p = _scroll.hasClients && _scroll.position.hasContentDimensions && _scroll.position.maxScrollExtent > 0
+                ? (_scroll.offset / _scroll.position.maxScrollExtent).clamp(0.0, 1.0)
+                : 0.0;
+            return Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FractionallySizedBox(
+                widthFactor: p,
+                child: Container(height: 2, decoration: const BoxDecoration(gradient: C.beigeGradient)),
+              ),
+            );
+          },
+        ),
         Expanded(
-          child: SingleChildScrollView(
+          child: Stack(children: [
+            SingleChildScrollView(
             controller: _scroll,
             child: Column(children: [
               _anchor(
@@ -125,6 +142,41 @@ class _PortfolioPageState extends State<PortfolioPage> {
               FooterSection(onNav: _go),
             ]),
           ),
+            // Back to top, shown after the first screen.
+            PositionedDirectional(
+              end: 20,
+              bottom: 20,
+              child: AnimatedBuilder(
+                animation: _scroll,
+                builder: (_, __) {
+                  final show = _scroll.hasClients && _scroll.offset > 900;
+                  return AnimatedScale(
+                    scale: show ? 1 : 0,
+                    duration: const Duration(milliseconds: 250),
+                    curve: Curves.easeOutBack,
+                    child: Tooltip(
+                      message: 'Back to top',
+                      child: Material(
+                        shape: const CircleBorder(),
+                        elevation: 8,
+                        color: Colors.transparent,
+                        child: Ink(
+                          width: 50,
+                          height: 50,
+                          decoration: const BoxDecoration(shape: BoxShape.circle, gradient: C.beigeGradient),
+                          child: InkWell(
+                            customBorder: const CircleBorder(),
+                            onTap: () => _scroll.animateTo(0, duration: const Duration(milliseconds: 900), curve: Curves.easeInOutCubic),
+                            child: const Icon(Icons.arrow_upward_rounded, color: C.onBeige),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ]),
         ),
       ]),
     );

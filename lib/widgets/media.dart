@@ -366,7 +366,7 @@ class _VideoDialogState extends State<_VideoDialog> {
           else if (!ready)
             const Padding(padding: EdgeInsets.all(60), child: CircularProgressIndicator(color: C.beige))
           else
-            ..._player(c!),
+            ..._player(c),
         ]),
       ),
     );

@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../app_state.dart';
 import '../content.dart';
@@ -177,7 +176,8 @@ class _HeroText extends StatelessWidget {
     final titleStyle = TextStyle(fontSize: big, fontWeight: FontWeight.w800, height: 1.06, letterSpacing: -1, color: Colors.white);
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
+      _AvailableBadge(loop: loop),
+      const SizedBox(height: 22),
       Text(context.tx(S.hi1), style: titleStyle),
       AnimatedBuilder(
         animation: loop,
@@ -258,6 +258,46 @@ class _HeroText extends StatelessWidget {
         ],
       ),
     ]);
+  }
+}
+
+/// "Available for opportunities" with a softly pulsing green dot.
+class _AvailableBadge extends StatelessWidget {
+  const _AvailableBadge({required this.loop});
+  final Animation<double> loop;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 8, 16, 8),
+      decoration: BoxDecoration(
+        color: C.a(C.surface, .7),
+        borderRadius: BorderRadius.circular(99),
+        border: Border.all(color: C.a(C.beige, .25)),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        AnimatedBuilder(
+          animation: loop,
+          builder: (_, __) {
+            final t = (loop.value * 7) % 1;
+            return SizedBox(
+              width: 18,
+              height: 18,
+              child: Stack(alignment: Alignment.center, children: [
+                Container(
+                  width: 8 + 10 * t,
+                  height: 8 + 10 * t,
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xFF34D399).withAlpha(((1 - t) * 90).round())),
+                ),
+                Container(width: 8, height: 8, decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFF34D399))),
+              ]),
+            );
+          },
+        ),
+        const SizedBox(width: 8),
+        Text(context.tx(S.available), style: const TextStyle(color: Color(0xFFE5DED4), fontWeight: FontWeight.w600, fontSize: 14)),
+      ]),
+    );
   }
 }
 
@@ -346,7 +386,6 @@ class _Stage extends StatelessWidget {
         builder: (context, _) {
           final v = loop.value;
           final drift = math.sin(v * math.pi * 2 * 1.5);
-          final bob = math.sin(v * math.pi * 2 * 2);
           return Stack(clipBehavior: Clip.none, children: [
             // breathing glow
             PositionedDirectional(
@@ -462,7 +501,8 @@ class _MarqueeState extends State<Marquee> with SingleTickerProviderStateMixin {
     _ticker = createTicker((elapsed) {
       final dt = (elapsed - _last).inMicroseconds / 1e6;
       _last = elapsed;
-      if (_sc.hasClients) _sc.jumpTo(_sc.offset + 40 * dt);
+      // Only once the strip is laid out (jumping earlier threw an error at start-up).
+      if (_sc.hasClients && _sc.position.hasContentDimensions) _sc.jumpTo(_sc.offset + 40 * dt);
     })
       ..start();
   }
