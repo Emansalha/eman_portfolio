@@ -294,7 +294,6 @@ class S {
   static const navContact = Tx('Contact', 'تواصل');
   static const langButton = Tx('عربي', 'EN');
 
-  static const available = Tx('Available for opportunities', 'متاحة لفرص العمل');
   static const hi1 = Tx("Hi, I'm", 'مرحباً، أنا');
   static const hi2 = Tx('Eman Salha.', 'إيمان صالحة.');
   static const role = Tx('Computer Engineer & Flutter Mobile App Developer', 'مهندسة حاسوب ومطوّرة تطبيقات موبايل بـ Flutter');
