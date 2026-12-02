@@ -185,7 +185,7 @@ class _SatrSectionState extends State<SatrSection> {
       child: HoverCard(
         padding: EdgeInsets.all(phone ? 22 : 34),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('مكتبة سطر', textDirection: TextDirection.rtl, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: C.beigeLight)),
+          const Text('SATR Library', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: C.beigeLight)),
           const SizedBox(height: 10),
           Text(context.tx(S.satrD), style: const TextStyle(fontSize: 17, color: C.muted, height: 1.65)),
           const SizedBox(height: 22),
