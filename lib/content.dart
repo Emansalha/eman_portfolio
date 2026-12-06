@@ -336,7 +336,7 @@ class S {
         "life among the tents, and the martyrdom of my brother Ehab — this is what remains of me, written so that it is not erased.",
     'في صباح السبت السابع من أكتوبر ٢٠٢٣ كنت أستعد للذهاب إلى جامعتي، وإخوتي إلى مدارسهم. ومنذ ذلك الصباح لم يعد شيء عادياً.',
   );
-  static const bookFacts = [Tx('30 pages', '٣٠ صفحة'), Tx('Arabic', 'العربية'), Tx('PDF e-book', 'كتاب PDF'), Tx('15 photos from Gaza', '١٥ صورة من غزة')];
+  static const bookFacts = [Tx('32 pages', '٣٢ صفحة'), Tx('Arabic', 'العربية'), Tx('PDF e-book', 'كتاب PDF'), Tx('20 photos from Gaza', '٢٠ صورة من غزة')];
   static const bookBuy = Tx('Buy the book', 'اشترِ الكتاب');
   static const bookPaypal = Tx('Pay with PayPal', 'ادفع عبر PayPal');
   static const bookBinance = Tx('Pay with USDT (Binance)', 'ادفع بـ USDT (Binance)');
