@@ -300,9 +300,10 @@ class Book {
   /// trusted friend who receives the money, e.g. 'https://paypal.me/NAME/30'.
   static const paypalLink = '';
 
-  /// Binance Pay: paste your Binance Pay ID (numbers, from Binance app →
-  /// Pay → Receive), e.g. '123456789'.
-  static const binancePayId = '';
+  /// USDT wallet address on the Tron (TRC20) network (Binance deposit address).
+  static const usdtAddress = 'TPA5ifKDjiTXhuYVU7HeVJHFvMWseeRDZt';
+  static const usdtNetwork = 'Tron (TRC20)';
+  static const usdtQr = 'assets/book/usdt_qr.png';
 
   /// While both are empty, the Buy button opens an email order instead.
 
@@ -338,16 +339,20 @@ class S {
   static const bookFacts = [Tx('30 pages', '٣٠ صفحة'), Tx('Arabic', 'العربية'), Tx('PDF e-book', 'كتاب PDF'), Tx('15 photos from Gaza', '١٥ صورة من غزة')];
   static const bookBuy = Tx('Buy the book', 'اشترِ الكتاب');
   static const bookPaypal = Tx('Pay with PayPal', 'ادفع عبر PayPal');
-  static const bookBinance = Tx('Pay with Binance', 'ادفع عبر Binance');
+  static const bookBinance = Tx('Pay with USDT (Binance)', 'ادفع بـ USDT (Binance)');
   static const bookBinanceSteps = Tx(
-    '1. Open the Binance app → Pay → Send.\n2. Send 30 USDT to this Binance Pay ID.\n3. Email me a screenshot of the payment, and I will send you the book.',
-    '١. افتح تطبيق Binance ← Pay ← إرسال.\n٢. أرسل ٣٠ USDT إلى رقم Binance Pay هذا.\n٣. أرسل لي صورة الدفع على البريد، وأرسل لك الكتاب.',
+    '1. Send 30 USDT to this address, on the Tron (TRC20) network ONLY.\n'
+        '   Sending on any other network (ERC20, BEP20…) loses the money.\n'
+        '2. Email me a screenshot of the payment, and I will send you the book.',
+    '١. أرسل ٣٠ USDT إلى هذا العنوان، على شبكة Tron (TRC20) فقط.\n'
+        '   الإرسال على أي شبكة أخرى يُضيّع المبلغ.\n'
+        '٢. أرسل لي صورة الدفع على البريد، وأرسل لك الكتاب.',
   );
-  static const bookCopyId = Tx('Copy Pay ID', 'نسخ الرقم');
+  static const bookCopyId = Tx('Copy address', 'نسخ العنوان');
   static const bookEmailReceipt = Tx('Email the receipt', 'أرسل صورة الدفع');
   static const bookSample = Tx('Read a free sample', 'اقرأ عينة مجانية');
   static const bookNote = Tx(
-    'Pay by PayPal or Binance. After payment, the full PDF is sent to you by email.',
+    'Pay with USDT (Tron TRC20) or PayPal. After payment, the full PDF is sent to you by email.',
     'بعد الدفع تصلك النسخة الكاملة بصيغة PDF على بريدك.',
   );
   static const langButton = Tx('عربي', 'EN');
