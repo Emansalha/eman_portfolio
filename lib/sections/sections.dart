@@ -862,17 +862,30 @@ class BookSection extends StatelessWidget {
         backgroundColor: C.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: const BorderSide(color: C.line)),
         title: Text(ctx.tx(S.bookBinance), style: const TextStyle(fontWeight: FontWeight.w800)),
-        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Binance Pay ID', style: TextStyle(color: C.muted, fontSize: 13)),
-          const SizedBox(height: 4),
-          SelectableText(Book.binancePayId,
-              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: C.beigeLight, letterSpacing: 1)),
-          const SizedBox(height: 16),
-          Text(ctx.tx(S.bookBinanceSteps), style: const TextStyle(color: C.ink, height: 1.7)),
-        ]),
+        content: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Center(
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+                  child: Image.asset(Book.usdtQr, width: 180, height: 180),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text('USDT · ${Book.usdtNetwork}', style: TextStyle(color: C.muted, fontSize: 13)),
+              const SizedBox(height: 4),
+              const SelectableText(Book.usdtAddress,
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: C.beigeLight, letterSpacing: .3)),
+              const SizedBox(height: 16),
+              Text(ctx.tx(S.bookBinanceSteps), style: const TextStyle(color: C.ink, height: 1.7)),
+            ]),
+          ),
+        ),
         actions: [
           TextButton(
-            onPressed: () => Clipboard.setData(const ClipboardData(text: Book.binancePayId)),
+            onPressed: () => Clipboard.setData(const ClipboardData(text: Book.usdtAddress)),
             child: Text(ctx.tx(S.bookCopyId)),
           ),
           TextButton(
@@ -939,9 +952,9 @@ class BookSection extends StatelessWidget {
           Wrap(spacing: 12, runSpacing: 12, children: [
             if (Book.paypalLink.isNotEmpty)
               BeigeButton(label: context.tx(S.bookPaypal), icon: Icons.shopping_bag_outlined, onTap: () => openUrl(Book.paypalLink)),
-            if (Book.binancePayId.isNotEmpty)
+            if (Book.usdtAddress.isNotEmpty)
               BeigeButton(label: context.tx(S.bookBinance), icon: Icons.currency_bitcoin, onTap: () => _binance(context)),
-            if (Book.paypalLink.isEmpty && Book.binancePayId.isEmpty)
+            if (Book.paypalLink.isEmpty && Book.usdtAddress.isEmpty)
               BeigeButton(label: context.tx(S.bookBuy), icon: Icons.shopping_bag_outlined, onTap: _emailOrder),
             LineButton(
               label: context.tx(S.bookSample),
