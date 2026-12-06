@@ -52,11 +52,12 @@ class _PortfolioPageState extends State<PortfolioPage> {
   final _scaffold = GlobalKey<ScaffoldState>();
   final _scroll = ScrollController();
   final _keys = {
-    for (final id in ['home', 'about', 'satr', 'demos', 'skills', 'experience', 'github', 'contact']) id: GlobalKey(),
+    for (final id in ['home', 'about', 'book', 'satr', 'demos', 'skills', 'experience', 'github', 'contact']) id: GlobalKey(),
   };
 
   static const _links = [
     MapEntry('about', S.navAbout),
+    MapEntry('book', S.navBook),
     MapEntry('satr', S.navSatr),
     MapEntry('demos', S.navDemos),
     MapEntry('skills', S.navSkills),
@@ -133,6 +134,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
               ),
               const Marquee(),
               _anchor('about', const AboutSection()),
+              _anchor('book', const BookSection()),
               _anchor('satr', const SatrSection()),
               _anchor('demos', const DemosSection()),
               _anchor('skills', const SkillsSection()),

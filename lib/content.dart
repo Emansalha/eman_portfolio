@@ -282,6 +282,36 @@ const List<String> marqueeWords = [
   'State management', 'Responsive UI', 'Postman', 'VS Code',
 ];
 
+
+// ---------------------------------------------------------------- book
+/// "What Remains of Me" — Eman's book, sold on the site.
+class Book {
+  static const titleAr = 'ما تبقّى منّي';
+  static const subtitleAr = 'حكايةٌ لم أكن أريد أن أرويها';
+  static const cover = 'assets/book/cover.jpg';
+
+  /// Free sample (first 8 pages). The full book is NEVER put in this repo,
+  /// because everything in assets/ is public.
+  static const sample = 'assets/book/sample.pdf';
+
+  static const price = r'$30';
+
+  /// PayPal: paste the PayPal.me link (or Gumroad/Payhip page) of the
+  /// trusted friend who receives the money, e.g. 'https://paypal.me/NAME/30'.
+  static const paypalLink = '';
+
+  /// Binance Pay: paste your Binance Pay ID (numbers, from Binance app →
+  /// Pay → Receive), e.g. '123456789'.
+  static const binancePayId = '';
+
+  /// While both are empty, the Buy button opens an email order instead.
+
+  static const orderSubject = 'Order: ما تبقّى منّي (What Remains of Me) – \$30';
+  static const orderBody =
+      'Hello Eman,\n\nI would like to buy your book "ما تبقّى منّي" (What Remains of Me) for \$30.\n'
+      'Please tell me how to pay.\n\nThank you.';
+}
+
 // ---------------------------------------------------------------- page text
 class S {
   static const navAbout = Tx('About', 'نبذة');
@@ -292,6 +322,34 @@ class S {
   static const navExperience = Tx('Experience', 'الخبرة');
   static const navGithub = Tx('GitHub', 'GitHub');
   static const navContact = Tx('Contact', 'تواصل');
+  static const navBook = Tx('My Book', 'كتابي');
+  static const bookKicker = Tx('My book', 'كتابي');
+  static const bookTitle = Tx('What Remains of Me', 'ما تبقّى منّي');
+  static const bookLead = Tx(
+    'A true story from Gaza, in Arabic: a book I never wanted to write.',
+    'حكاية حقيقية من غزة، باللغة العربية: كتابٌ لم أكن أريد أن أكتبه.',
+  );
+  static const bookAbout = Tx(
+    "On the morning of Saturday, 7 October 2023, I was getting ready for university and my siblings for school. "
+        "Nothing has been normal since. From a home under bombardment to an orphans' institute, a walk south across a checkpoint, "
+        "life among the tents, and the martyrdom of my brother Ehab — this is what remains of me, written so that it is not erased.",
+    'في صباح السبت السابع من أكتوبر ٢٠٢٣ كنت أستعد للذهاب إلى جامعتي، وإخوتي إلى مدارسهم. ومنذ ذلك الصباح لم يعد شيء عادياً.',
+  );
+  static const bookFacts = [Tx('30 pages', '٣٠ صفحة'), Tx('Arabic', 'العربية'), Tx('PDF e-book', 'كتاب PDF'), Tx('15 photos from Gaza', '١٥ صورة من غزة')];
+  static const bookBuy = Tx('Buy the book', 'اشترِ الكتاب');
+  static const bookPaypal = Tx('Pay with PayPal', 'ادفع عبر PayPal');
+  static const bookBinance = Tx('Pay with Binance', 'ادفع عبر Binance');
+  static const bookBinanceSteps = Tx(
+    '1. Open the Binance app → Pay → Send.\n2. Send 30 USDT to this Binance Pay ID.\n3. Email me a screenshot of the payment, and I will send you the book.',
+    '١. افتح تطبيق Binance ← Pay ← إرسال.\n٢. أرسل ٣٠ USDT إلى رقم Binance Pay هذا.\n٣. أرسل لي صورة الدفع على البريد، وأرسل لك الكتاب.',
+  );
+  static const bookCopyId = Tx('Copy Pay ID', 'نسخ الرقم');
+  static const bookEmailReceipt = Tx('Email the receipt', 'أرسل صورة الدفع');
+  static const bookSample = Tx('Read a free sample', 'اقرأ عينة مجانية');
+  static const bookNote = Tx(
+    'Pay by PayPal or Binance. After payment, the full PDF is sent to you by email.',
+    'بعد الدفع تصلك النسخة الكاملة بصيغة PDF على بريدك.',
+  );
   static const langButton = Tx('عربي', 'EN');
 
   static const hi1 = Tx("Hi, I'm", 'مرحباً، أنا');
