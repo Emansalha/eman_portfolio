@@ -842,3 +842,136 @@ class FooterSection extends StatelessWidget {
     );
   }
 }
+
+// ====================================================================== book
+
+/// "What Remains of Me": cover, story, price, buy + free sample buttons.
+class BookSection extends StatelessWidget {
+  const BookSection({super.key});
+
+  void _emailOrder({bool receipt = false}) {
+    openUrl('mailto:${Profile.email}'
+        '?subject=${Uri.encodeComponent(receipt ? '${Book.orderSubject} – payment receipt' : Book.orderSubject)}'
+        '&body=${Uri.encodeComponent(Book.orderBody)}');
+  }
+
+  void _binance(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: C.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: const BorderSide(color: C.line)),
+        title: Text(ctx.tx(S.bookBinance), style: const TextStyle(fontWeight: FontWeight.w800)),
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('Binance Pay ID', style: TextStyle(color: C.muted, fontSize: 13)),
+          const SizedBox(height: 4),
+          SelectableText(Book.binancePayId,
+              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: C.beigeLight, letterSpacing: 1)),
+          const SizedBox(height: 16),
+          Text(ctx.tx(S.bookBinanceSteps), style: const TextStyle(color: C.ink, height: 1.7)),
+        ]),
+        actions: [
+          TextButton(
+            onPressed: () => Clipboard.setData(const ClipboardData(text: Book.binancePayId)),
+            child: Text(ctx.tx(S.bookCopyId)),
+          ),
+          TextButton(
+            onPressed: () => _emailOrder(receipt: true),
+            child: Text(ctx.tx(S.bookEmailReceipt)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final narrow = Bp.narrow(context);
+    final phone = Bp.phone(context);
+
+    final cover = Reveal(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: phone ? 260 : 340),
+        child: AspectRatio(
+          aspectRatio: 1 / 1.414,
+          child: Container(
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: C.line),
+              boxShadow: [BoxShadow(color: C.a(Colors.black, .6), blurRadius: 50, offset: const Offset(0, 24))],
+            ),
+            child: Image.asset(
+              Book.cover,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Container(color: C.surface2),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final details = Reveal(
+      delay: const Duration(milliseconds: 120),
+      child: HoverCard(
+        highlight: true,
+        padding: EdgeInsets.all(phone ? 22 : 34),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Directionality(
+            textDirection: TextDirection.rtl,
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(Book.titleAr,
+                    style: TextStyle(fontSize: phone ? 30 : 38, fontWeight: FontWeight.w800, color: Colors.white, height: 1.3)),
+                const SizedBox(height: 4),
+                Text(Book.subtitleAr, style: const TextStyle(fontSize: 17, color: C.beigeLight, height: 1.5)),
+              ]),
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(context.tx(S.bookAbout), style: const TextStyle(fontSize: 16.5, color: C.muted, height: 1.7)),
+          const SizedBox(height: 20),
+          Wrap(spacing: 8, runSpacing: 8, children: [for (final f in S.bookFacts) Tag(context.tx(f))]),
+          const SizedBox(height: 26),
+          Text(Book.price, style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: C.beigeLight)),
+          const SizedBox(height: 16),
+          Wrap(spacing: 12, runSpacing: 12, children: [
+            if (Book.paypalLink.isNotEmpty)
+              BeigeButton(label: context.tx(S.bookPaypal), icon: Icons.shopping_bag_outlined, onTap: () => openUrl(Book.paypalLink)),
+            if (Book.binancePayId.isNotEmpty)
+              BeigeButton(label: context.tx(S.bookBinance), icon: Icons.currency_bitcoin, onTap: () => _binance(context)),
+            if (Book.paypalLink.isEmpty && Book.binancePayId.isEmpty)
+              BeigeButton(label: context.tx(S.bookBuy), icon: Icons.shopping_bag_outlined, onTap: _emailOrder),
+            LineButton(
+              label: context.tx(S.bookSample),
+              icon: Icons.menu_book_outlined,
+              // Flutter web serves bundled assets under /assets/<path>.
+              onTap: () => openUrl(Uri.base.resolve('assets/${Book.sample}').toString()),
+            ),
+          ]),
+          const SizedBox(height: 14),
+          Text(context.tx(S.bookNote), style: const TextStyle(fontSize: 14, color: C.muted)),
+        ]),
+      ),
+    );
+
+    return Band(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SectionHead(kicker: context.tx(S.bookKicker), title: context.tx(S.bookTitle), lead: context.tx(S.bookLead)),
+        if (narrow)
+          Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Center(child: cover),
+            const SizedBox(height: 32),
+            details,
+          ])
+        else
+          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            cover,
+            const SizedBox(width: 56),
+            Expanded(child: details),
+          ]),
+      ]),
+    );
+  }
+}

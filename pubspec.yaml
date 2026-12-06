@@ -36,3 +36,5 @@ flutter:
     - assets/videos/demo4_web.jpg
     - assets/projects/
     - assets/cv/
+    # Book cover + free sample only. Never put the full book here.
+    - assets/book/
